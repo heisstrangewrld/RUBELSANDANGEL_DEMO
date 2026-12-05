@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <rect width="192" height="192" rx="44" fill="#202020"/>
+  <circle cx="96" cy="96" r="68" fill="#F49A36" fill-opacity="0.16" stroke="#F49A36" stroke-width="4"/>
+  <text x="96" y="108" text-anchor="middle" fill="#FFF8EF" font-family="system-ui, sans-serif" font-weight="800" font-size="52" letter-spacing="-2">R&amp;A</text>
+</svg>
+
