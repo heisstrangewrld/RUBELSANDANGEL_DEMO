@@ -66,14 +66,36 @@ on conflict (slug) do nothing;
 -- 2. STARTER CATEGORIES
 insert into public.categories (name, slug, description, sort_order, is_active)
 values
-  ('Rice Dishes', 'rice-dishes', 'Signature smoky Jollof, fried rice, and special rice bowls.', 1, true),
-  ('Swallow & Soups', 'swallow-and-soups', 'Rich Nigerian soups served with freshly prepared swallow.', 2, true),
-  ('Grills', 'grills', 'Flame-grilled meats, suya-spiced cuts, and platters.', 3, true),
-  ('Proteins', 'proteins', 'Peppered chicken, turkey, beef, fish, and sides.', 4, true),
-  ('Pasta', 'pasta', 'Savory stir-fried and creamy pasta specials.', 5, true),
-  ('Snacks', 'snacks', 'Freshly baked pastries, small chops, and quick bites.', 6, true),
-  ('Drinks', 'drinks', 'Chilled juices, soft drinks, and house refreshers.', 7, true),
-  ('Special Meals', 'special-meals', 'Chef-curated combos and signature platters.', 8, true)
+  ('By Popular Demand', 'by-popular-demand', 'Customer favourites ordered daily across Lagos.', 1, true),
+  ('Birthday Package', 'birthday-package', 'Celebration meal bundles and party treats.', 2, true),
+  ('Snacks', 'snacks', 'Freshly made savoury snacks and quick bites.', 3, true),
+  ('Bread', 'bread', 'Soft, freshly baked loaves and rolls.', 4, true),
+  ('Takeaway', 'takeaway', 'Convenient packed meals ready to go.', 5, true),
+  ('General Meal', 'general-meal', 'Classic Nigerian rice and hearty main dishes.', 6, true),
+  ('Staff Meals', 'staff-meals', 'Value daily meal options.', 7, true),
+  ('Pastry', 'pastry', 'Golden meat pies, chicken pies, sausage rolls, and more.', 8, true),
+  ('Sandwiches', 'sandwiches', 'Toasted and club sandwiches made fresh.', 9, true),
+  ('Iftar Packages', 'iftar-packages', 'Curated evening breaking-fast meal packs.', 10, true),
+  ('Pizza Combo Deals', 'pizza-combo-deals', 'Value pizza bundles with sides and drinks.', 11, true),
+  ('Food in Bowls', 'food-in-bowls', 'Loaded rice, pasta, and protein bowls.', 12, true),
+  ('Africana', 'africana', 'Authentic Nigerian swallows, soups, and local classics.', 13, true),
+  ('Crispy World', 'crispy-world', 'Crunchy fried chicken, strips, and wings.', 14, true),
+  ('Pizza Menu', 'pizza-menu', 'Hot oven-baked pizzas with signature toppings.', 15, true),
+  ('Protein', 'protein', 'Grilled chicken, turkey, beef, asun, and fish.', 16, true),
+  ('Angels Dessert', 'angels-dessert', 'Sweet treats, cakes, and chilled desserts.', 17, true),
+  ('Pasta Fever', 'pasta-fever', 'Jollof spaghetti, creamy alfredo, and stir-fry pasta.', 18, true),
+  ('Platters', 'platters', 'Sharing platters for groups, family, and events.', 19, true),
+  ('Small Chops', 'small-chops', 'Samosas, spring rolls, puff-puff, and peppered gizzard.', 20, true),
+  ('Towers', 'towers', 'Stacked burger and snack towers.', 21, true),
+  ('Burger Party', 'burger-party', 'Juicy beef and chicken burgers for the crew.', 22, true),
+  ('Sides', 'sides', 'Plantain, yam fries, coleslaw, and potato fries.', 23, true),
+  ('Breakfast Extras', 'breakfast-extras', 'Morning add-ons, eggs, sausages, and teas.', 24, true),
+  ('Waffles Et All', 'waffles-et-all', 'Warm golden waffles with sweet & savoury toppings.', 25, true),
+  ('Tacos', 'tacos', 'Spiced grilled chicken and beef tacos.', 26, true),
+  ('Wraps', 'wraps', 'Grilled shawarma and crispy chicken wraps.', 27, true),
+  ('Burger Extras', 'burger-extras', 'Extra cheese, patties, bacon, and sauces.', 28, true),
+  ('Drinks', 'drinks', 'Chilled juices, zobo, smoothies, and soft drinks.', 29, true),
+  ('Christmas Menu', 'christmas-menu', 'Festive seasonal specials and holiday platters.', 30, true)
 on conflict (slug) do nothing;
 
 -- 3. STARTER PLACEHOLDER MENU ITEMS
@@ -82,14 +104,14 @@ with cat as (
 )
 insert into public.menu_items (category_id, name, slug, description, price, is_available, is_bestseller, is_popular, is_recommended, sort_order)
 values
-  ((select id from cat where slug = 'rice-dishes'), 'Smoky Party Jollof Rice (Sample)', 'smoky-party-jollof-rice', 'Placeholder item — replace with official dish description and price in Admin.', 4500, true, true, true, true, 1),
-  ((select id from cat where slug = 'rice-dishes'), 'Special Fried Rice (Sample)', 'special-fried-rice', 'Placeholder item — replace with official dish description and price in Admin.', 4800, true, false, true, false, 2),
-  ((select id from cat where slug = 'swallow-and-soups'), 'Egusi Soup & Pounded Yam (Sample)', 'egusi-soup-pounded-yam', 'Placeholder item — replace with official dish description and price in Admin.', 6500, true, true, true, false, 3),
-  ((select id from cat where slug = 'swallow-and-soups'), 'Efo Riro & Amala (Sample)', 'efo-riro-amala', 'Placeholder item — replace with official dish description and price in Admin.', 6200, true, false, false, true, 4),
-  ((select id from cat where slug = 'grills'), 'Peppered Grilled Chicken Platter (Sample)', 'peppered-grilled-chicken-platter', 'Placeholder item — replace with official dish description and price in Admin.', 7500, true, true, true, true, 5),
-  ((select id from cat where slug = 'proteins'), 'Asun (Spicy Grilled Goat Meat) (Sample)', 'asun-spicy-goat-meat', 'Placeholder item — replace with official dish description and price in Admin.', 5500, true, false, true, true, 6),
-  ((select id from cat where slug = 'pasta'), 'Jollof Spaghetti Special (Sample)', 'jollof-spaghetti-special', 'Placeholder item — replace with official dish description and price in Admin.', 4200, true, false, false, true, 7),
-  ((select id from cat where slug = 'drinks'), 'Chilled Zobo Refresher (Sample)', 'chilled-zobo-refresher', 'Placeholder item — replace with official dish description and price in Admin.', 1500, true, false, true, false, 8)
+  ((select id from cat where slug = 'by-popular-demand'), 'Smoky Party Jollof & Grilled Chicken (Sample)', 'smoky-party-jollof-rice', 'Placeholder item — replace with official dish description and price in Admin.', 5500, true, true, true, true, 1),
+  ((select id from cat where slug = 'general-meal'), 'Special Fried Rice & Peppered Turkey (Sample)', 'special-fried-rice', 'Placeholder item — replace with official dish description and price in Admin.', 6200, true, false, true, false, 2),
+  ((select id from cat where slug = 'africana'), 'Egusi Soup & Pounded Yam (Sample)', 'egusi-soup-pounded-yam', 'Placeholder item — replace with official dish description and price in Admin.', 6800, true, true, true, false, 3),
+  ((select id from cat where slug = 'crispy-world'), 'Crispy Chicken & Fries Box (Sample)', 'crispy-chicken-fries-box', 'Placeholder item — replace with official dish description and price in Admin.', 6500, true, true, true, true, 4),
+  ((select id from cat where slug = 'protein'), 'Asun (Spicy Grilled Goat Meat) (Sample)', 'asun-spicy-goat-meat', 'Placeholder item — replace with official dish description and price in Admin.', 5500, true, false, true, true, 5),
+  ((select id from cat where slug = 'pasta-fever'), 'Jollof Spaghetti Special (Sample)', 'jollof-spaghetti-special', 'Placeholder item — replace with official dish description and price in Admin.', 4500, true, false, true, true, 6),
+  ((select id from cat where slug = 'pizza-menu'), 'Suya Beef & Pepperoni Pizza (Sample)', 'suya-beef-pepperoni-pizza', 'Placeholder item — replace with official dish description and price in Admin.', 9500, true, false, false, true, 7),
+  ((select id from cat where slug = 'drinks'), 'Chilled Zobo Refresher (Sample)', 'chilled-zobo-refresher', 'Placeholder item — replace with official dish description and price in Admin.', 1500, true, false, false, false, 8)
 on conflict (slug) do nothing;
 
 -- 4. SITE SETTINGS (Publicly readable settings)

@@ -4,9 +4,9 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, UtensilsCrossed } from "lucide-react";
 import { DishCard } from "@/components/menu/DishCard";
+import { CategoryCarousel } from "@/components/menu/CategoryCarousel";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { BranchSelector } from "@/components/layout/BranchSelector";
-import { cn } from "@/lib/utils/cn";
 import type { Category, MenuItem } from "@/types/database";
 
 export function MenuBrowser({
@@ -71,36 +71,13 @@ export function MenuBrowser({
         <BranchSelector />
       </div>
 
-      {/* Category Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        <button
-          type="button"
-          onClick={() => setSelectedCat("all")}
-          className={cn(
-            "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
-            selectedCat === "all"
-              ? "bg-[#202020] text-[#FFF8EF]"
-              : "border border-[#EDE2D4] bg-white text-[#555555] hover:border-[#F49A36]"
-          )}
-        >
-          All Dishes
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            type="button"
-            onClick={() => setSelectedCat(cat.slug)}
-            className={cn(
-              "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
-              selectedCat === cat.slug
-                ? "bg-[#F49A36] text-[#202020]"
-                : "border border-[#EDE2D4] bg-white text-[#555555] hover:border-[#F49A36]"
-            )}
-          >
-            {cat.name}
-          </button>
-        ))}
-      </div>
+      {/* Category Carousel */}
+      <CategoryCarousel
+        categories={categories}
+        selectedSlug={selectedCat}
+        onSelect={setSelectedCat}
+        title="Menu Categories"
+      />
 
       {/* Curated Sections */}
       {showCuratedSections && bestsellers.length > 0 && (

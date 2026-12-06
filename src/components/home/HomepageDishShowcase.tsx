@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Flame, Sparkles, Star } from "lucide-react";
 import { DishCard } from "@/components/menu/DishCard";
-import { cn } from "@/lib/utils/cn";
+import { CategoryCarousel } from "@/components/menu/CategoryCarousel";
 import type { Category, MenuItem } from "@/types/database";
 
 const cardMotion = {
@@ -57,8 +57,70 @@ export function HomepageDishShowcase({
   }, [selectedCategory, filteredByCategory, menuItems, bestsellers, popular]);
 
   return (
-    <div className="space-y-14 py-12 sm:py-16">
-      {/* Bestsellers */}
+    <div className="space-y-14 py-10 sm:py-14">
+      {/* Category Carousel right after Hero */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <CategoryCarousel
+          categories={categories}
+          selectedSlug={selectedCategory}
+          onSelect={setSelectedCategory}
+          title="Explore Our Categories"
+        />
+      </section>
+
+      {/* Filtered Category View when a specific category is clicked */}
+      {selectedCategory !== "all" ? (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
+                Selected Category
+              </p>
+              <h2 className="mt-1 text-2xl font-extrabold text-[#202020] sm:text-3xl">
+                {categories.find((c) => c.slug === selectedCategory)?.name ??
+                  "Category"}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("all")}
+              className="text-xs font-bold text-[#F49A36] hover:underline"
+            >
+              Show All Sections
+            </button>
+          </div>
+
+          {filteredByCategory.length === 0 ? (
+            <div className="rounded-3xl border border-dashed border-[#D8C9B8] bg-white p-8 text-center">
+              <p className="text-sm font-semibold text-[#202020]">
+                Dishes for this category can be added in Admin → Menu.
+              </p>
+              <Link
+                href="/menu"
+                className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#F49A36] px-5 text-xs font-bold text-[#202020]"
+              >
+                Browse Full Menu
+              </Link>
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredByCategory.map((dish, idx) => (
+                <motion.div
+                  key={dish.id}
+                  custom={idx}
+                  initial="hidden"
+                  animate="visible"
+                  variants={cardMotion}
+                >
+                  <DishCard item={dish} />
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : (
+        <>
+          {/* Bestsellers */}
       {bestsellers.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
@@ -138,10 +200,10 @@ export function HomepageDishShowcase({
         </section>
       )}
 
-      {/* Other Dishes with Interactive Category Filter */}
+      {/* Other Dishes */}
       {otherDishes.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F49A36]">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -160,39 +222,6 @@ export function HomepageDishShowcase({
             </Link>
           </div>
 
-          {/* Interactive Category Pills */}
-          {categories.length > 0 && (
-            <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("all")}
-                className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
-                  selectedCategory === "all"
-                    ? "bg-[#202020] text-[#FFF8EF]"
-                    : "border border-[#EDE2D4] bg-white text-[#555555] hover:border-[#F49A36]"
-                )}
-              >
-                All Dishes
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.slug)}
-                  className={cn(
-                    "shrink-0 rounded-full px-4 py-2 text-xs font-bold transition",
-                    selectedCategory === cat.slug
-                      ? "bg-[#F49A36] text-[#202020]"
-                      : "border border-[#EDE2D4] bg-white text-[#555555] hover:border-[#F49A36]"
-                  )}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          )}
-
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {otherDishes.map((dish, idx) => (
               <motion.div
@@ -209,6 +238,9 @@ export function HomepageDishShowcase({
           </div>
         </section>
       )}
+        </>
+      )}
     </div>
   );
 }
+
