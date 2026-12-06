@@ -6,14 +6,14 @@ import {
   TicketCheck,
   UtensilsCrossed,
 } from "lucide-react";
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { getAdminDashboardClient } from "@/lib/supabase/auth-guard";
 import { formatDate } from "@/lib/utils/format";
 import type { AdminActivityLog } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminOverviewPage() {
-  const db = createAdminSupabaseClient();
+  const db = await getAdminDashboardClient();
 
   const [
     totalDishesRes,

@@ -4,7 +4,13 @@ import type { Profile, UserRole } from "@/types/database";
 
 export async function requireStaffProfile(
   allowedRoles: UserRole[] = ["super_admin", "admin", "staff"]
-): Promise<{ profile: Profile | null; error: string | null; status: number }> {
+): Promise<{
+  userId: string | null;
+  userEmail: string | null;
+  profile: Profile | null;
+  error: string | null;
+  status: number;
+}> {
   try {
     const supabase = await createServerSupabaseClient();
     const {
@@ -13,33 +19,91 @@ export async function requireStaffProfile(
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-      return { profile: null, error: "Unauthorized", status: 401 };
+      return {
+        userId: null,
+        userEmail: null,
+        profile: null,
+        error: "Unauthorized",
+        status: 401,
+      };
     }
 
-    const adminDb = createAdminSupabaseClient();
-    const { data: profile, error: profileErr } = await adminDb
+    // Try reading own profile via RLS first (works even without service role key)
+    let profileData: Profile | null = null;
+    const { data: rlsProfile } = await supabase
       .from("profiles")
       .select("*")
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profileErr || !profile) {
-      return { profile: null, error: "Staff profile not found", status: 403 };
+    if (rlsProfile) {
+      profileData = rlsProfile as Profile;
+    } else if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const adminDb = createAdminSupabaseClient();
+      const { data: adminProfile } = await adminDb
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (adminProfile) {
+        profileData = adminProfile as Profile;
+      }
     }
 
-    const typed = profile as Profile;
-    if (!typed.is_active) {
-      return { profile: null, error: "Account is deactivated", status: 403 };
+    if (!profileData) {
+      return {
+        userId: user.id,
+        userEmail: user.email ?? null,
+        profile: null,
+        error: "Staff profile not found in public.profiles",
+        status: 403,
+      };
     }
 
-    if (!allowedRoles.includes(typed.role)) {
-      return { profile: null, error: "Insufficient permissions", status: 403 };
+    if (!profileData.is_active) {
+      return {
+        userId: user.id,
+        userEmail: user.email ?? null,
+        profile: null,
+        error: "Account is deactivated",
+        status: 403,
+      };
     }
 
-    return { profile: typed, error: null, status: 200 };
-  } catch {
-    return { profile: null, error: "Authentication check failed", status: 500 };
+    if (!allowedRoles.includes(profileData.role)) {
+      return {
+        userId: user.id,
+        userEmail: user.email ?? null,
+        profile: null,
+        error: "Insufficient permissions",
+        status: 403,
+      };
+    }
+
+    return {
+      userId: user.id,
+      userEmail: user.email ?? null,
+      profile: profileData,
+      error: null,
+      status: 200,
+    };
+  } catch (err) {
+    return {
+      userId: null,
+      userEmail: null,
+      profile: null,
+      error:
+        err instanceof Error ? err.message : "Authentication check failed",
+      status: 500,
+    };
   }
+}
+
+export async function getAdminDashboardClient() {
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return createAdminSupabaseClient();
+  }
+  return await createServerSupabaseClient();
 }
 
 export async function logAdminActivity(
@@ -50,8 +114,10 @@ export async function logAdminActivity(
   details: Record<string, unknown> = {}
 ) {
   try {
-    const adminDb = createAdminSupabaseClient();
-    await adminDb.from("admin_activity_logs").insert({
+    const db = process.env.SUPABASE_SERVICE_ROLE_KEY
+      ? createAdminSupabaseClient()
+      : await createServerSupabaseClient();
+    await db.from("admin_activity_logs").insert({
       admin_id: adminId,
       action,
       entity_type: entityType,
@@ -62,4 +128,3 @@ export async function logAdminActivity(
     // Non-blocking audit log
   }
 }
-
