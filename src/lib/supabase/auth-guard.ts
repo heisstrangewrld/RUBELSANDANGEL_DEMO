@@ -30,32 +30,44 @@ export async function requireStaffProfile(
 
     // Try reading own profile via RLS first (works even without service role key)
     let profileData: Profile | null = null;
-    const { data: rlsProfile } = await supabase
+    const { data: rlsProfile, error: rlsError } = await supabase
       .from("profiles")
       .select("*")
       .eq("id", user.id)
       .maybeSingle();
 
+    let adminErrorMsg: string | null = null;
     if (rlsProfile) {
       profileData = rlsProfile as Profile;
     } else if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const adminDb = createAdminSupabaseClient();
-      const { data: adminProfile } = await adminDb
+      const { data: adminProfile, error: adminError } = await adminDb
         .from("profiles")
         .select("*")
         .eq("id", user.id)
         .maybeSingle();
       if (adminProfile) {
         profileData = adminProfile as Profile;
+      } else if (adminError) {
+        adminErrorMsg = adminError.message;
       }
     }
 
     if (!profileData) {
+      const detail = [
+        rlsError ? `RLS query: ${rlsError.message}` : null,
+        adminErrorMsg ? `Admin query: ${adminErrorMsg}` : null,
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
       return {
         userId: user.id,
         userEmail: user.email ?? null,
         profile: null,
-        error: "Staff profile not found in public.profiles",
+        error: detail
+          ? `Profile lookup failed (${detail})`
+          : "Staff profile not found in public.profiles",
         status: 403,
       };
     }
