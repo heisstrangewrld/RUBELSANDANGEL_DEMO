@@ -1,3 +1,4 @@
+import { createClient as createSupabaseJsClient } from "@supabase/supabase-js";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import type { Profile, UserRole } from "@/types/database";
@@ -28,46 +29,90 @@ export async function requireStaffProfile(
       };
     }
 
-    // Try reading own profile via RLS first (works even without service role key)
     let profileData: Profile | null = null;
+    const diagnostics: string[] = [];
+
+    // 1. Try reading own profile via SSR cookie client
     const { data: rlsProfile, error: rlsError } = await supabase
       .from("profiles")
       .select("*")
       .eq("id", user.id)
       .maybeSingle();
 
-    let adminErrorMsg: string | null = null;
     if (rlsProfile) {
       profileData = rlsProfile as Profile;
-    } else if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const adminDb = createAdminSupabaseClient();
-      const { data: adminProfile, error: adminError } = await adminDb
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .maybeSingle();
-      if (adminProfile) {
-        profileData = adminProfile as Profile;
-      } else if (adminError) {
-        adminErrorMsg = adminError.message;
+    } else {
+      if (rlsError) diagnostics.push(`SSR: ${rlsError.message}`);
+
+      // 2. Try explicit Bearer token client in case SSR didn't attach JWT
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (
+        session?.access_token &&
+        process.env.NEXT_PUBLIC_SUPABASE_URL &&
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      ) {
+        const authedClient = createSupabaseJsClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL,
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+          {
+            global: {
+              headers: {
+                Authorization: `Bearer ${session.access_token}`,
+              },
+            },
+          }
+        );
+        const { data: tokenProfile, error: tokenErr } = await authedClient
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (tokenProfile) {
+          profileData = tokenProfile as Profile;
+        } else if (tokenErr) {
+          diagnostics.push(`Token: ${tokenErr.message}`);
+        }
+      }
+    }
+
+    // 3. Fallback to Service Role client
+    if (!profileData) {
+      const svcKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+      if (!svcKey) {
+        diagnostics.push("SUPABASE_SERVICE_ROLE_KEY is missing in env");
+      } else {
+        const adminDb = createAdminSupabaseClient();
+        const { data: adminProfile, error: adminError } = await adminDb
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (adminProfile) {
+          profileData = adminProfile as Profile;
+        } else if (adminError) {
+          diagnostics.push(`Admin: ${adminError.message}`);
+        } else {
+          diagnostics.push(
+            `Admin query returned 0 rows (key prefix: ${svcKey.slice(0, 8)}...)`
+          );
+        }
       }
     }
 
     if (!profileData) {
-      const detail = [
-        rlsError ? `RLS query: ${rlsError.message}` : null,
-        adminErrorMsg ? `Admin query: ${adminErrorMsg}` : null,
-      ]
-        .filter(Boolean)
-        .join(" | ");
-
       return {
         userId: user.id,
         userEmail: user.email ?? null,
         profile: null,
-        error: detail
-          ? `Profile lookup failed (${detail})`
-          : "Staff profile not found in public.profiles",
+        error:
+          diagnostics.length > 0
+            ? `Staff profile not found (${diagnostics.join(" | ")})`
+            : "Staff profile not found in public.profiles",
         status: 403,
       };
     }
