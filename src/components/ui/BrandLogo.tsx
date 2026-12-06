@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 
 export function BrandLogo({
@@ -12,29 +13,34 @@ export function BrandLogo({
   dark?: boolean;
   className?: string;
 }) {
-  const iconBox =
+  const imgSize =
     size === "sm"
-      ? "h-9 w-9 text-sm rounded-xl"
+      ? "h-10 w-10"
       : size === "lg"
-      ? "h-14 w-14 text-xl rounded-2xl"
-      : "h-10 w-10 text-base rounded-xl";
+      ? "h-16 w-16 sm:h-20 sm:w-20"
+      : "h-12 w-12";
 
   return (
-    <div className={cn("inline-flex items-center gap-2.5", className)}>
-      <div
-        className={cn(
-          "flex shrink-0 items-center justify-center bg-[#202020] font-extrabold tracking-tight text-[#F49A36] ring-2 ring-[#F49A36]/40",
-          iconBox
-        )}
-        aria-hidden="true"
-      >
-        R&amp;A
+    <div className={cn("inline-flex items-center gap-3", className)}>
+      <div className={cn("relative shrink-0", imgSize)}>
+        <Image
+          src="/images/logo.png"
+          alt="Rubels and Angels Logo"
+          fill
+          sizes="(max-width: 640px) 64px, 80px"
+          className="object-contain"
+          priority
+        />
       </div>
       <div className="leading-tight">
         <span
           className={cn(
             "block font-display font-extrabold tracking-tight",
-            size === "lg" ? "text-xl sm:text-2xl" : size === "sm" ? "text-sm" : "text-base",
+            size === "lg"
+              ? "text-xl sm:text-2xl"
+              : size === "sm"
+              ? "text-sm sm:text-base"
+              : "text-base sm:text-lg",
             dark ? "text-[#FFF8EF]" : "text-[#202020]"
           )}
         >
@@ -54,4 +60,3 @@ export function BrandLogo({
     </div>
   );
 }
-
