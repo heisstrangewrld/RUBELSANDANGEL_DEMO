@@ -3,13 +3,12 @@ import {
   ArrowRight,
   Gift,
   MapPin,
-  QrCode,
   ShieldCheck,
   Star,
-  UtensilsCrossed,
 } from "lucide-react";
 import { DishCard } from "@/components/menu/DishCard";
 import { BranchCard } from "@/components/branches/BranchCard";
+import { HeroSection } from "@/components/home/HeroSection";
 import {
   getActiveBranches,
   getApprovedReviews,
@@ -34,53 +33,7 @@ export default async function HomePage() {
   return (
     <div>
       {/* B. HERO */}
-      <section className="relative overflow-hidden bg-[#202020] px-4 py-14 text-[#FFF8EF] sm:px-6 sm:py-20">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#F49A36]/20 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F49A36]">
-              <MapPin className="h-3.5 w-3.5" />
-              5 Lagos Branches
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-              {homepageContent.hero_title}
-            </h1>
-            <p className="mt-2 font-display text-xl font-bold italic text-[#F49A36] sm:text-2xl">
-              &ldquo;{homepageContent.hero_motto}&rdquo;
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#CFC6BA] sm:text-base">
-              {homepageContent.hero_subtitle}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/menu"
-                className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[#F49A36] px-6 text-sm font-extrabold text-[#202020] shadow-md transition hover:bg-[#e58a24]"
-              >
-                <UtensilsCrossed className="h-4 w-4" />
-                Explore Menu
-              </Link>
-              <Link
-                href="/branches"
-                className="inline-flex h-12 items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 text-sm font-bold text-white transition hover:bg-white/20"
-              >
-                <MapPin className="h-4 w-4 text-[#F49A36]" />
-                Find a Branch
-              </Link>
-              <Link
-                href="/welcome"
-                className="inline-flex h-12 items-center gap-2 rounded-2xl border border-[#F49A36]/40 px-5 text-sm font-bold text-[#F49A36] transition hover:bg-[#F49A36]/10"
-              >
-                <QrCode className="h-4 w-4" />
-                QR Dining Hub
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection homepageContent={homepageContent} />
 
       {/* C. BESTSELLERS */}
       {bestsellers.length > 0 && (
