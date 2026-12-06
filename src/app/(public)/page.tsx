@@ -1,16 +1,9 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Gift,
-  MapPin,
-  ShieldCheck,
-  Star,
-} from "lucide-react";
-import { DishCard } from "@/components/menu/DishCard";
-import { BranchCard } from "@/components/branches/BranchCard";
+import { ArrowRight, Gift, ShieldCheck, Star } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
+import { HomepageDishShowcase } from "@/components/home/HomepageDishShowcase";
 import {
-  getActiveBranches,
+  getActiveCategories,
   getApprovedReviews,
   getMenuItems,
   getPublicSiteSettings,
@@ -19,15 +12,13 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [branches, menuItems, reviews, settings] = await Promise.all([
-    getActiveBranches(),
+  const [categories, menuItems, reviews, settings] = await Promise.all([
+    getActiveCategories(),
     getMenuItems({ onlyAvailable: true }),
     getApprovedReviews(3),
     getPublicSiteSettings(),
   ]);
 
-  const bestsellers = menuItems.filter((i) => i.is_bestseller).slice(0, 3);
-  const popular = menuItems.filter((i) => i.is_popular).slice(0, 6);
   const { homepageContent } = settings;
 
   return (
@@ -35,92 +26,8 @@ export default async function HomePage() {
       {/* B. HERO */}
       <HeroSection homepageContent={homepageContent} />
 
-      {/* C. BESTSELLERS */}
-      {bestsellers.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
-                Guest Favourites
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#202020] sm:text-3xl">
-                Bestsellers
-              </h2>
-            </div>
-            <Link
-              href="/menu"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#202020] hover:text-[#F49A36]"
-            >
-              View Full Menu
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {bestsellers.map((dish) => (
-              <DishCard key={dish.id} item={dish} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* D. POPULAR DISHES */}
-      {popular.length > 0 && (
-        <section className="bg-white/70 px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-6 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#314A37]">
-                  Fresh From Our Kitchen
-                </p>
-                <h2 className="mt-1 text-2xl font-extrabold text-[#202020] sm:text-3xl">
-                  Popular Dishes
-                </h2>
-              </div>
-              <Link
-                href="/menu"
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#202020] hover:text-[#F49A36]"
-              >
-                Explore All
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {popular.map((dish) => (
-                <DishCard key={dish.id} item={dish} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* E. OUR LOCATIONS */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
-              Across Lagos
-            </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-[#202020] sm:text-3xl">
-              Our Five Locations
-            </h2>
-          </div>
-          <Link
-            href="/branches"
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#202020] hover:text-[#F49A36]"
-          >
-            All Branches
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {branches.map((branch) => (
-            <BranchCard key={branch.id} branch={branch} />
-          ))}
-        </div>
-      </section>
+      {/* C, D & E. BESTSELLERS, POPULAR & OTHER DISHES */}
+      <HomepageDishShowcase menuItems={menuItems} categories={categories} />
 
       {/* F. OUR PROMISE */}
       <section className="bg-[#314A37] px-4 py-12 text-white sm:px-6 sm:py-16">
@@ -214,4 +121,3 @@ export default async function HomePage() {
     </div>
   );
 }
-

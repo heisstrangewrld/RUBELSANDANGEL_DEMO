@@ -1,4 +1,8 @@
 import { createServerSupabaseClient, hasSupabaseEnv } from "@/lib/supabase/server";
+import {
+  FALLBACK_CATEGORIES,
+  FALLBACK_MENU_ITEMS,
+} from "@/lib/supabase/fallback-menu";
 import type {
   AboutContentSetting,
   BankDetailsSetting,
@@ -182,17 +186,18 @@ export async function getBranchBySlug(slug: string): Promise<Branch | null> {
 }
 
 export async function getActiveCategories(): Promise<Category[]> {
-  if (!hasSupabaseEnv()) return [];
+  if (!hasSupabaseEnv()) return FALLBACK_CATEGORIES;
   try {
     const supabase = await createServerSupabaseClient();
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("categories")
       .select("*")
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
-    return (data as Category[]) ?? [];
+    if (error || !data || data.length === 0) return FALLBACK_CATEGORIES;
+    return data as Category[];
   } catch {
-    return [];
+    return FALLBACK_CATEGORIES;
   }
 }
 
@@ -200,7 +205,16 @@ export async function getMenuItems(options?: {
   categorySlug?: string;
   onlyAvailable?: boolean;
 }): Promise<MenuItem[]> {
-  if (!hasSupabaseEnv()) return [];
+  const filterFallback = () => {
+    let items = FALLBACK_MENU_ITEMS;
+    if (options?.onlyAvailable) items = items.filter((i) => i.is_available);
+    if (options?.categorySlug) {
+      items = items.filter((i) => i.category?.slug === options.categorySlug);
+    }
+    return items;
+  };
+
+  if (!hasSupabaseEnv()) return filterFallback();
   try {
     const supabase = await createServerSupabaseClient();
     let query = supabase
@@ -213,8 +227,12 @@ export async function getMenuItems(options?: {
       query = query.eq("is_available", true);
     }
 
-    const { data } = await query;
+    const { data, error } = await query;
     const items = (data as MenuItem[]) ?? [];
+
+    if (error || items.length === 0) {
+      return filterFallback();
+    }
 
     if (options?.categorySlug) {
       return items.filter(
@@ -224,12 +242,14 @@ export async function getMenuItems(options?: {
 
     return items;
   } catch {
-    return [];
+    return filterFallback();
   }
 }
 
 export async function getDishBySlug(slug: string): Promise<MenuItem | null> {
-  if (!hasSupabaseEnv()) return null;
+  if (!hasSupabaseEnv()) {
+    return FALLBACK_MENU_ITEMS.find((i) => i.slug === slug) ?? null;
+  }
   try {
     const supabase = await createServerSupabaseClient();
     const { data } = await supabase
@@ -237,9 +257,10 @@ export async function getDishBySlug(slug: string): Promise<MenuItem | null> {
       .select("*, category:categories(*)")
       .eq("slug", slug)
       .maybeSingle();
-    return (data as MenuItem) ?? null;
+    if (data) return data as MenuItem;
+    return FALLBACK_MENU_ITEMS.find((i) => i.slug === slug) ?? null;
   } catch {
-    return null;
+    return FALLBACK_MENU_ITEMS.find((i) => i.slug === slug) ?? null;
   }
 }
 
