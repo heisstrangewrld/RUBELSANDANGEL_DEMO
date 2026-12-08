@@ -24,17 +24,17 @@ export default async function ReviewsPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
             Guest Stories
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-[#202020] sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
             Customer Reviews
           </h1>
-          <p className="mt-2 text-sm text-[#777777]">
+          <p className="mt-2 text-sm text-[#A89F94]">
             Only moderated, approved guest reviews appear here.
           </p>
         </div>
 
         <Link
           href="/payment#review-section"
-          className="inline-flex h-11 items-center justify-center rounded-2xl bg-[#F49A36] px-5 text-sm font-bold text-[#202020] hover:bg-[#e58a24]"
+          className="inline-flex h-11 items-center justify-center rounded-2xl bg-[#F49A36] px-5 text-sm font-bold text-[#111111] hover:bg-[#e58a24]"
         >
           Share Your Experience
         </Link>
@@ -59,7 +59,7 @@ export default async function ReviewsPage() {
           {reviews.map((review) => (
             <article
               key={review.id}
-              className="flex flex-col justify-between rounded-3xl border border-[#EDE2D4] bg-white p-6 shadow-2xs"
+              className="flex flex-col justify-between rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 shadow-2xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -70,7 +70,7 @@ export default async function ReviewsPage() {
                         className={`h-4 w-4 ${
                           i < review.rating
                             ? "fill-[#F49A36] text-[#F49A36]"
-                            : "text-[#E5DCD0]"
+                            : "text-[#3A352F]"
                         }`}
                       />
                     ))}
@@ -80,13 +80,13 @@ export default async function ReviewsPage() {
                   )}
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#333333]">
+                <p className="mt-4 text-sm leading-relaxed text-[#CFC6BA]">
                   &ldquo;{review.review_text}&rdquo;
                 </p>
 
                 {review.admin_reply && (
-                  <div className="mt-4 rounded-2xl bg-[#FFF8EF] p-3 text-xs text-[#555555]">
-                    <p className="font-bold text-[#202020]">
+                  <div className="mt-4 rounded-2xl bg-[#242424] p-3 text-xs text-[#CFC6BA]">
+                    <p className="font-bold text-[#FFF8EF]">
                       Response from Rubels &amp; Angels:
                     </p>
                     <p className="mt-0.5">{review.admin_reply}</p>
@@ -94,8 +94,8 @@ export default async function ReviewsPage() {
                 )}
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#EDE2D4] pt-3 text-xs text-[#777777]">
-                <span className="font-bold text-[#202020]">
+              <div className="mt-5 flex items-center justify-between border-t border-[#2E2A25] pt-3 text-xs text-[#A89F94]">
+                <span className="font-bold text-[#FFF8EF]">
                   {review.customer_name}
                 </span>
                 <span>

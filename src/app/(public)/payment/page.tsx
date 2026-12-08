@@ -26,10 +26,10 @@ export default async function PaymentPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
           Finished Eating?
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#202020] sm:text-4xl">
+        <h1 className="mt-1 text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
           Payment &amp; Guest Feedback
         </h1>
-        <p className="mt-2 text-sm text-[#777777]">
+        <p className="mt-2 text-sm text-[#A89F94]">
           Make your transfer to our official central company account below, then
           tell us how we did.
         </p>
@@ -39,10 +39,10 @@ export default async function PaymentPage() {
 
       <section id="review-section" className="mt-12 scroll-mt-24">
         <div className="mb-6">
-          <h2 className="text-2xl font-extrabold text-[#202020] sm:text-3xl">
+          <h2 className="text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
             How was your experience?
           </h2>
-          <p className="mt-1.5 text-sm text-[#777777]">
+          <p className="mt-1.5 text-sm text-[#A89F94]">
             Your feedback helps us serve you better. Share your experience and
             enjoy exclusive rewards from Rubels and Angels.
           </p>

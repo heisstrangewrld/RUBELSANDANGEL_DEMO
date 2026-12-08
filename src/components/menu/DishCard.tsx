@@ -13,10 +13,10 @@ export function DishCard({ item }: { item: MenuItem }) {
   const { addItem } = useCart();
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#EDE2D4] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F49A36]/50 hover:shadow-lg">
       <Link
         href={`/dish/${item.slug}`}
-        className="relative block aspect-4/3 w-full overflow-hidden bg-[#FFF8EF]"
+        className="relative block aspect-4/3 w-full overflow-hidden bg-[#242424]"
       >
         {item.image_url ? (
           <Image
@@ -27,7 +27,7 @@ export function DishCard({ item }: { item: MenuItem }) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#FFF8EF] to-[#F4E6D4] text-[#C89D6C]">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#242424] to-[#1A1A1A] text-[#F49A36]/70">
             <Utensils className="h-10 w-10 opacity-70" />
             <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-75">
               Photo Coming Soon
@@ -74,19 +74,19 @@ export function DishCard({ item }: { item: MenuItem }) {
             </p>
           )}
           <Link href={`/dish/${item.slug}`}>
-            <h3 className="mt-1 line-clamp-1 text-base font-bold text-[#202020] group-hover:text-[#D97E1A]">
+            <h3 className="mt-1 line-clamp-1 text-base font-bold text-[#FFF8EF] group-hover:text-[#F49A36]">
               {item.name}
             </h3>
           </Link>
           {item.description && (
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#777777]">
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#A89F94]">
               {item.description}
             </p>
           )}
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-2 pt-2">
-          <span className="text-lg font-extrabold text-[#202020]">
+          <span className="text-lg font-extrabold text-[#FFF8EF]">
             {formatNaira(item.price)}
           </span>
 

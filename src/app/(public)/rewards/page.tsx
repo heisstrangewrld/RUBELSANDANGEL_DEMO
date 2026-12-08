@@ -17,7 +17,7 @@ export default async function RewardsPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="rounded-3xl bg-[#202020] p-8 text-[#FFF8EF] sm:p-10">
+      <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-8 text-[#FFF8EF] sm:p-10">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F49A36]/20 px-3 py-1 text-xs font-bold text-[#F49A36]">
           <Gift className="h-3.5 w-3.5" />
           Rubels &amp; Angels Rewards
@@ -69,33 +69,33 @@ export default async function RewardsPage() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
-        <div className="rounded-3xl border border-[#EDE2D4] bg-white p-6">
+        <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
           <Star className="h-6 w-6 text-[#F49A36]" />
-          <h2 className="mt-3 text-base font-bold text-[#202020]">
+          <h2 className="mt-3 text-base font-bold text-[#FFF8EF]">
             1. Share Your Experience
           </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#A89F94]">
             Submit an honest review with your name, branch visited, and phone or
             email on the Pay &amp; Review page.
           </p>
         </div>
-        <div className="rounded-3xl border border-[#EDE2D4] bg-white p-6">
-          <ShieldCheck className="h-6 w-6 text-[#314A37]" />
-          <h2 className="mt-3 text-base font-bold text-[#202020]">
+        <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
+          <ShieldCheck className="h-6 w-6 text-emerald-400" />
+          <h2 className="mt-3 text-base font-bold text-[#FFF8EF]">
             2. Team Moderation
           </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#A89F94]">
             Our team reviews and approves genuine feedback. Eligible approved
             reviews automatically generate a unique{" "}
-            <code className="font-mono font-bold">ANGEL-XXXXXX</code> code.
+            <code className="font-mono font-bold text-[#F49A36]">ANGEL-XXXXXX</code> code.
           </p>
         </div>
-        <div className="rounded-3xl border border-[#EDE2D4] bg-white p-6">
+        <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
           <Ticket className="h-6 w-6 text-[#F49A36]" />
-          <h2 className="mt-3 text-base font-bold text-[#202020]">
+          <h2 className="mt-3 text-base font-bold text-[#FFF8EF]">
             3. Redeem Once In-Store
           </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#666666]">
+          <p className="mt-1.5 text-xs leading-relaxed text-[#A89F94]">
             Present your voucher code on your next visit. Staff verify and
             redeem it securely so every code can only be used once.
           </p>

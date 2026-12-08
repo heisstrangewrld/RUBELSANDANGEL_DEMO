@@ -301,23 +301,23 @@ export function AppProviders({
                   initial={{ opacity: 0, y: 16, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#EDE2D4] bg-white p-4 shadow-lg"
+                  className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#2E2A25] bg-[#1E1E1E] p-4 shadow-xl"
                 >
                   {toast.variant === "success" && (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#314A37]" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                   )}
                   {toast.variant === "error" && (
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
                   )}
                   {toast.variant === "info" && (
                     <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#F49A36]" />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#202020]">
+                    <p className="text-sm font-semibold text-[#FFF8EF]">
                       {toast.title}
                     </p>
                     {toast.description && (
-                      <p className="mt-0.5 text-xs text-[#777777]">
+                      <p className="mt-0.5 text-xs text-[#A89F94]">
                         {toast.description}
                       </p>
                     )}
@@ -328,7 +328,7 @@ export function AppProviders({
                     onClick={() =>
                       setToasts((prev) => prev.filter((t) => t.id !== toast.id))
                     }
-                    className="rounded-lg p-1 text-[#777777] hover:bg-[#FFF8EF] hover:text-[#202020]"
+                    className="rounded-lg p-1 text-[#A89F94] hover:bg-[#2A2A2A] hover:text-[#FFF8EF]"
                   >
                     <X className="h-4 w-4" />
                   </button>

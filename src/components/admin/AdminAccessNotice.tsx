@@ -65,3 +65,4 @@ on conflict (id) do update set role = 'super_admin', is_active = true;`}
     </div>
   );
 }
+

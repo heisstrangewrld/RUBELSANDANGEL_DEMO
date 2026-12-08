@@ -91,8 +91,8 @@ export function BankAccountCard({
   return (
     <div className="space-y-6">
       {/* Notice */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#F49A36]/40 bg-[#F49A36]/10 p-4 text-sm text-[#202020]">
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#D97E1A]" />
+      <div className="flex items-start gap-3 rounded-2xl border border-[#F49A36]/40 bg-[#F49A36]/10 p-4 text-sm text-[#FFF8EF]">
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#F49A36]" />
         <p className="font-medium">
           Please ensure that you are transferring to the official Rubels and
           Angels company account before completing your payment.
@@ -100,7 +100,7 @@ export function BankAccountCard({
       </div>
 
       {/* Bank Details Card */}
-      <div className="rounded-3xl border border-[#EDE2D4] bg-[#202020] p-6 text-[#FFF8EF] shadow-lg sm:p-8">
+      <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 text-[#FFF8EF] shadow-lg sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F49A36]/20 text-[#F49A36]">
@@ -171,20 +171,20 @@ export function BankAccountCard({
       </div>
 
       {/* Optional Transfer Reference Claim */}
-      <div className="rounded-3xl border border-[#EDE2D4] bg-white p-6">
-        <h3 className="text-base font-extrabold text-[#202020]">
+      <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
+        <h3 className="text-base font-extrabold text-[#FFF8EF]">
           Log Your Transfer Reference (Optional)
         </h3>
-        <p className="mt-1 text-xs text-[#777777]">
+        <p className="mt-1 text-xs text-[#A89F94]">
           Submitting a reference notifies our team to verify your transfer.{" "}
-          <strong>
+          <strong className="text-[#FFF8EF]">
             Payments are only confirmed after staff verify receipt in our bank
             account.
           </strong>
         </p>
 
         {submittedRef && (
-          <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
+          <div className="mt-4 rounded-2xl border border-emerald-800/60 bg-emerald-950/50 p-3.5 text-xs text-emerald-200">
             Reference <strong className="font-mono">{submittedRef}</strong>{" "}
             recorded as <strong>Pending Verification</strong>. Please show your
             receipt to your server.
@@ -196,13 +196,13 @@ export function BankAccountCard({
           className="mt-4 grid gap-3 sm:grid-cols-2"
         >
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#555555]">
+            <label className="mb-1 block text-xs font-semibold text-[#CFC6BA]">
               Branch
             </label>
             <select
               value={branchId || selectedBranch?.id || ""}
               onChange={(e) => setBranchId(e.target.value)}
-              className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
+              className="h-10 w-full rounded-xl border border-[#33302B] bg-[#242424] px-3 text-sm text-[#FFF8EF]"
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -213,7 +213,7 @@ export function BankAccountCard({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#555555]">
+            <label className="mb-1 block text-xs font-semibold text-[#CFC6BA]">
               Your Name (Optional)
             </label>
             <input
@@ -221,12 +221,12 @@ export function BankAccountCard({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Sender name"
-              className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
+              className="h-10 w-full rounded-xl border border-[#33302B] bg-[#242424] px-3 text-sm text-[#FFF8EF] placeholder:text-[#777777]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#555555]">
+            <label className="mb-1 block text-xs font-semibold text-[#CFC6BA]">
               Transfer Reference / Session ID *
             </label>
             <input
@@ -235,12 +235,12 @@ export function BankAccountCard({
               value={reference}
               onChange={(e) => setReference(e.target.value)}
               placeholder="E.g. TRF-928371 or bank narration"
-              className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
+              className="h-10 w-full rounded-xl border border-[#33302B] bg-[#242424] px-3 text-sm text-[#FFF8EF] placeholder:text-[#777777]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-[#555555]">
+            <label className="mb-1 block text-xs font-semibold text-[#CFC6BA]">
               Amount Paid in ₦ (Optional)
             </label>
             <input
@@ -249,7 +249,7 @@ export function BankAccountCard({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="e.g. 12500"
-              className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
+              className="h-10 w-full rounded-xl border border-[#33302B] bg-[#242424] px-3 text-sm text-[#FFF8EF] placeholder:text-[#777777]"
             />
           </div>
 

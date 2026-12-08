@@ -56,16 +56,16 @@ export function MenuBrowser({
   return (
     <div className="space-y-10">
       {/* Top Controls */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-[#EDE2D4] bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A89F94]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search jollof, grills, swallow, drinks..."
             aria-label="Search menu"
-            className="h-11 w-full rounded-2xl border border-[#EDE2D4] bg-[#FFF8EF] pl-10 pr-4 text-sm text-[#202020] placeholder:text-[#888888] focus:border-[#F49A36] focus:outline-none"
+            className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] pl-10 pr-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
           />
         </div>
         <BranchSelector />
@@ -83,7 +83,7 @@ export function MenuBrowser({
       {showCuratedSections && bestsellers.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-[#202020]">
+            <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
               Bestsellers
             </h2>
             <span className="text-xs font-semibold text-[#F49A36]">
@@ -101,7 +101,7 @@ export function MenuBrowser({
       {showCuratedSections && popular.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-[#202020]">
+            <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
               Popular Dishes
             </h2>
           </div>
@@ -116,7 +116,7 @@ export function MenuBrowser({
       {showCuratedSections && recommended.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-[#202020]">
+            <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
               Recommended Meals
             </h2>
           </div>
@@ -131,12 +131,12 @@ export function MenuBrowser({
       {/* Full / Filtered Grid */}
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-2xl font-extrabold text-[#202020]">
+          <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
             {selectedCat === "all"
               ? "Full Menu"
               : categories.find((c) => c.slug === selectedCat)?.name ?? "Menu"}
           </h2>
-          <span className="text-xs font-semibold text-[#777777]">
+          <span className="text-xs font-semibold text-[#A89F94]">
             {filteredItems.length} dish{filteredItems.length === 1 ? "" : "es"}
           </span>
         </div>

@@ -3,12 +3,14 @@
 @theme {
   --color-cream: #FFF8EF;
   --color-charcoal: #202020;
+  --color-obsidian: #111111;
+  --color-surface: #1A1A1A;
   --color-orange: #F49A36;
   --color-orange-dark: #D97E1A;
   --color-warm-white: #FFFFFF;
-  --color-muted: #777777;
+  --color-muted: #A89F94;
   --color-forest: #314A37;
-  --color-border: #EDE2D4;
+  --color-border: #2E2A25;
 
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
@@ -17,8 +19,8 @@
 @layer base {
   html,
   body {
-    background-color: #FFF8EF;
-    color: #202020;
+    background-color: #111111;
+    color: #FFF8EF;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
@@ -32,18 +34,18 @@
   }
 }
 
-/* Custom subtle scrollbars */
+/* Custom subtle dark scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF8EF;
+  background: #111111;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8C9B8;
+  background: #33302B;
   border-radius: 9999px;
 }
 
@@ -52,4 +54,3 @@
     display: none !important;
   }
 }
-

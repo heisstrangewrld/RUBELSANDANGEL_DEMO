@@ -52,18 +52,18 @@ export function DishDetailActions({
   };
 
   return (
-    <div className="space-y-5 rounded-3xl border border-[#EDE2D4] bg-white p-5 shadow-2xs">
+    <div className="space-y-5 rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-5 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#777777]">
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#A89F94]">
             Quantity
           </span>
-          <div className="mt-1.5 inline-flex items-center rounded-2xl border border-[#EDE2D4] bg-[#FFF8EF] p-1">
+          <div className="mt-1.5 inline-flex items-center rounded-2xl border border-[#33302B] bg-[#242424] p-1">
             <button
               type="button"
               aria-label="Decrease quantity"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#202020] hover:bg-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#FFF8EF] hover:bg-[#1A1A1A]"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -74,7 +74,7 @@ export function DishDetailActions({
               type="button"
               aria-label="Increase quantity"
               onClick={() => setQuantity((q) => q + 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#202020] hover:bg-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#FFF8EF] hover:bg-[#1A1A1A]"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -82,7 +82,7 @@ export function DishDetailActions({
         </div>
 
         <div>
-          <span className="block text-xs font-semibold uppercase tracking-wide text-[#777777]">
+          <span className="block text-xs font-semibold uppercase tracking-wide text-[#A89F94]">
             Branch
           </span>
           <div className="mt-1.5">
@@ -94,7 +94,7 @@ export function DishDetailActions({
       <div>
         <label
           htmlFor="dish-notes"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#777777]"
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#A89F94]"
         >
           Special Instructions (Optional)
         </label>
@@ -104,13 +104,13 @@ export function DishDetailActions({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="E.g. Extra pepper, no onions..."
-          className="h-11 w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] px-4 text-sm text-[#202020] placeholder:text-[#999999] focus:border-[#F49A36] focus:outline-none"
+          className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
         />
       </div>
 
       {waError && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-700/50 bg-amber-950/50 p-3 text-xs text-amber-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
           <p>{waError}</p>
         </div>
       )}

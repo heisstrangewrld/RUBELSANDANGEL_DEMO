@@ -44,7 +44,7 @@ export default async function DishDetailPage({
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <Link
         href="/menu"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#777777] hover:text-[#202020]"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A89F94] hover:text-[#FFF8EF]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Menu
@@ -52,7 +52,7 @@ export default async function DishDetailPage({
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
         {/* Image */}
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#EDE2D4] bg-white shadow-sm">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] shadow-sm">
           {dish.image_url ? (
             <Image
               src={dish.image_url}
@@ -63,7 +63,7 @@ export default async function DishDetailPage({
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#FFF8EF] to-[#F4E6D4] text-[#C89D6C]">
+            <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#242424] to-[#1A1A1A] text-[#F49A36]/70">
               <Utensils className="h-14 w-14 opacity-70" />
               <span className="mt-2 text-xs font-semibold uppercase tracking-wider">
                 Official Dish Photo Pending
@@ -104,7 +104,7 @@ export default async function DishDetailPage({
           </div>
 
           <div>
-            <h1 className="text-3xl font-extrabold text-[#202020] sm:text-4xl">
+            <h1 className="text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
               {dish.name}
             </h1>
             <p className="mt-2 text-2xl font-extrabold text-[#F49A36]">
@@ -113,7 +113,7 @@ export default async function DishDetailPage({
           </div>
 
           {dish.description && (
-            <p className="text-sm leading-relaxed text-[#555555] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#CFC6BA] sm:text-base">
               {dish.description}
             </p>
           )}

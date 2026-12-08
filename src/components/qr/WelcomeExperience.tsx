@@ -46,16 +46,16 @@ export function WelcomeExperience({
           <BrandLogo size="lg" showMotto />
 
           {selectedBranch && (
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#EDE2D4] bg-white px-4 py-1.5 text-xs font-semibold text-[#202020] shadow-2xs">
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#33302B] bg-[#1A1A1A] px-4 py-1.5 text-xs font-semibold text-[#FFF8EF] shadow-2xs">
               <MapPin className="h-3.5 w-3.5 text-[#F49A36]" />
               <span>{selectedBranch.name} Branch</span>
             </div>
           )}
 
-          <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-[#202020] sm:text-4xl">
+          <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-[#FFF8EF] sm:text-4xl">
             Welcome! What brings you here today?
           </h1>
-          <p className="mt-2 max-w-md text-sm text-[#777777] sm:text-base">
+          <p className="mt-2 max-w-md text-sm text-[#A89F94] sm:text-base">
             Choose an option below to explore our dishes or settle your bill and
             unlock dining rewards.
           </p>
@@ -71,7 +71,7 @@ export function WelcomeExperience({
           >
             <Link
               href="/menu"
-              className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#F49A36]/30 bg-white p-7 text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-[#F49A36] hover:shadow-xl"
+              className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#F49A36]/40 bg-[#1A1A1A] p-7 text-left shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-[#F49A36] hover:shadow-xl"
             >
               <div>
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F49A36]/15 text-[#F49A36] transition-transform group-hover:scale-105">
@@ -81,16 +81,16 @@ export function WelcomeExperience({
                   <Sparkles className="h-3.5 w-3.5" />
                   Dine-in &amp; WhatsApp Order
                 </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-[#202020]">
+                <h2 className="mt-2 text-2xl font-extrabold text-[#FFF8EF]">
                   ABOUT TO EAT?
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#CFC6BA]">
                   Discover delicious meals, explore our menu and find your next
                   favourite.
                 </p>
               </div>
 
-              <div className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#F49A36] px-5 text-sm font-extrabold tracking-wide text-[#202020] shadow-xs transition-colors group-hover:bg-[#e58a24]">
+              <div className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#F49A36] px-5 text-sm font-extrabold tracking-wide text-[#111111] shadow-xs transition-colors group-hover:bg-[#e58a24]">
                 <span>EXPLORE MENU</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -105,7 +105,7 @@ export function WelcomeExperience({
           >
             <Link
               href="/payment"
-              className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#314A37]/25 bg-[#202020] p-7 text-left text-[#FFF8EF] shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-[#F49A36] hover:shadow-xl"
+              className="group flex h-full flex-col justify-between rounded-3xl border-2 border-[#314A37]/60 bg-[#18221B] p-7 text-left text-[#FFF8EF] shadow-md transition-all duration-200 hover:-translate-y-1 hover:border-[#F49A36] hover:shadow-xl"
             >
               <div>
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F49A36]/20 text-[#F49A36] transition-transform group-hover:scale-105">
@@ -124,7 +124,7 @@ export function WelcomeExperience({
                 </p>
               </div>
 
-              <div className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFF8EF] px-5 text-sm font-extrabold tracking-wide text-[#202020] transition-colors group-hover:bg-[#F49A36]">
+              <div className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFF8EF] px-5 text-sm font-extrabold tracking-wide text-[#111111] transition-colors group-hover:bg-[#F49A36]">
                 <span>PAY &amp; REVIEW</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -133,8 +133,8 @@ export function WelcomeExperience({
         </div>
 
         {/* Branch Switcher */}
-        <div className="mt-8 flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#EDE2D4] bg-white/80 p-4 sm:flex-row sm:gap-4">
-          <span className="text-xs font-semibold text-[#777777]">
+        <div className="mt-8 flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#2E2A25] bg-[#1A1A1A] p-4 sm:flex-row sm:gap-4">
+          <span className="text-xs font-semibold text-[#A89F94]">
             Dining at a different Lagos branch?
           </span>
           <BranchSelector compact />

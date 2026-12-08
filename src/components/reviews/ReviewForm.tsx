@@ -70,15 +70,15 @@ export function ReviewForm({
 
   if (submitted) {
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-700" />
-        <h3 className="mt-4 text-2xl font-extrabold text-[#202020]">
+      <div className="rounded-3xl border border-emerald-800/60 bg-emerald-950/40 p-8 text-center">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+        <h3 className="mt-4 text-2xl font-extrabold text-[#FFF8EF]">
           Thank You for Dining With Us!
         </h3>
-        <p className="mt-2 text-sm text-[#444444]">
+        <p className="mt-2 text-sm text-[#CFC6BA]">
           Your review has been received and is pending moderation by our team.
           Once approved, eligible reviews automatically receive a unique{" "}
-          <span className="font-mono font-bold">ANGEL-XXXXXX</span> discount
+          <span className="font-mono font-bold text-[#F49A36]">ANGEL-XXXXXX</span> discount
           voucher.
         </p>
         <Button
@@ -94,18 +94,18 @@ export function ReviewForm({
   }
 
   return (
-    <div className="rounded-3xl border border-[#EDE2D4] bg-white p-6 shadow-2xs sm:p-8">
+    <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 shadow-2xs sm:p-8">
       {campaign && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl bg-[#FFF8EF] p-4 ring-1 ring-[#F49A36]/30">
+        <div className="mb-6 flex items-start gap-3 rounded-2xl bg-[#242424] p-4 ring-1 ring-[#F49A36]/30">
           <Gift className="mt-0.5 h-5 w-5 shrink-0 text-[#F49A36]" />
-          <div className="text-xs leading-relaxed text-[#444444]">
-            <p className="font-extrabold uppercase tracking-wide text-[#202020]">
+          <div className="text-xs leading-relaxed text-[#CFC6BA]">
+            <p className="font-extrabold uppercase tracking-wide text-[#FFF8EF]">
               {campaign.name}
             </p>
             <p className="mt-0.5">
               Leave a review with your phone number or email. Once approved by
               our team, you&apos;ll qualify for{" "}
-              <strong className="text-[#D97E1A]">
+              <strong className="text-[#F49A36]">
                 {campaign.discount_type === "percentage"
                   ? `${campaign.discount_value}% off`
                   : `₦${campaign.discount_value} off`}
@@ -132,7 +132,7 @@ export function ReviewForm({
           <div>
             <label
               htmlFor="review-name"
-              className="mb-1.5 block text-xs font-bold text-[#202020]"
+              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
             >
               Your Name *
             </label>
@@ -144,14 +144,14 @@ export function ReviewForm({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="e.g. Chinedu Okafor"
-              className="h-11 w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] px-4 text-sm focus:border-[#F49A36] focus:outline-none"
+              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="review-branch"
-              className="mb-1.5 block text-xs font-bold text-[#202020]"
+              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
             >
               Branch Visited *
             </label>
@@ -160,7 +160,7 @@ export function ReviewForm({
               value={branchId || selectedBranch?.id || ""}
               onChange={(e) => setBranchId(e.target.value)}
               required
-              className="h-11 w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] px-4 text-sm focus:border-[#F49A36] focus:outline-none"
+              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] focus:border-[#F49A36] focus:outline-none"
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -175,7 +175,7 @@ export function ReviewForm({
           <div>
             <label
               htmlFor="review-phone"
-              className="mb-1.5 block text-xs font-bold text-[#202020]"
+              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
             >
               Phone Number (Optional — for reward voucher)
             </label>
@@ -185,14 +185,14 @@ export function ReviewForm({
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder="e.g. 08012345678"
-              className="h-11 w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] px-4 text-sm focus:border-[#F49A36] focus:outline-none"
+              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="review-email"
-              className="mb-1.5 block text-xs font-bold text-[#202020]"
+              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
             >
               Email Address (Optional)
             </label>
@@ -202,14 +202,14 @@ export function ReviewForm({
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
               placeholder="you@example.com"
-              className="h-11 w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] px-4 text-sm focus:border-[#F49A36] focus:outline-none"
+              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Star Rating */}
         <div>
-          <span className="mb-2 block text-xs font-bold text-[#202020]">
+          <span className="mb-2 block text-xs font-bold text-[#FFF8EF]">
             Star Rating *
           </span>
           <div className="flex items-center gap-2">
@@ -223,7 +223,7 @@ export function ReviewForm({
                   "flex h-11 w-11 items-center justify-center rounded-2xl border transition",
                   rating >= star
                     ? "border-[#F49A36] bg-[#F49A36]/15 text-[#F49A36]"
-                    : "border-[#EDE2D4] bg-[#FFF8EF] text-[#CCCCCC]"
+                    : "border-[#33302B] bg-[#242424] text-[#555555]"
                 )}
               >
                 <Star
@@ -234,7 +234,7 @@ export function ReviewForm({
                 />
               </button>
             ))}
-            <span className="ml-2 text-xs font-bold text-[#777777]">
+            <span className="ml-2 text-xs font-bold text-[#A89F94]">
               {rating} / 5
             </span>
           </div>
@@ -243,7 +243,7 @@ export function ReviewForm({
         <div>
           <label
             htmlFor="review-text"
-            className="mb-1.5 block text-xs font-bold text-[#202020]"
+            className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
           >
             Your Experience *
           </label>
@@ -255,7 +255,7 @@ export function ReviewForm({
             value={reviewText}
             onChange={(e) => setReviewText(e.target.value)}
             placeholder="Tell us about the food, service, or ambiance..."
-            className="w-full rounded-2xl border border-[#D8C9B8] bg-[#FFF8EF] p-4 text-sm focus:border-[#F49A36] focus:outline-none"
+            className="w-full rounded-2xl border border-[#33302B] bg-[#242424] p-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
           />
         </div>
 

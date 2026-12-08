@@ -12,15 +12,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#F49A36] text-[#202020] hover:bg-[#e58a24] active:scale-[0.98] shadow-sm",
+    "bg-[#F49A36] text-[#111111] hover:bg-[#e58a24] active:scale-[0.98] shadow-sm",
   secondary:
-    "bg-[#202020] text-[#FFF8EF] hover:bg-[#333333] active:scale-[0.98] shadow-sm",
+    "border border-[#33302B] bg-[#242424] text-[#FFF8EF] hover:bg-[#2F2F2F] active:scale-[0.98] shadow-sm",
   forest:
-    "bg-[#314A37] text-white hover:bg-[#263b2b] active:scale-[0.98] shadow-sm",
+    "bg-[#314A37] text-white hover:bg-[#3b5942] active:scale-[0.98] shadow-sm",
   outline:
-    "border border-[#D8C9B8] bg-white text-[#202020] hover:bg-[#FFF8EF] active:scale-[0.98]",
+    "border border-[#33302B] bg-[#1A1A1A] text-[#FFF8EF] hover:bg-[#242424] active:scale-[0.98]",
   ghost:
-    "bg-transparent text-[#202020] hover:bg-[#FFF8EF] active:scale-[0.98]",
+    "bg-transparent text-[#FFF8EF] hover:bg-[#242424] active:scale-[0.98]",
   danger:
     "bg-red-600 text-white hover:bg-red-700 active:scale-[0.98] shadow-sm",
 };

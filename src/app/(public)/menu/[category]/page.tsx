@@ -43,18 +43,18 @@ export default async function CategoryMenuPage({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <Link
         href="/menu"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#777777] hover:text-[#202020]"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A89F94] hover:text-[#FFF8EF]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Full Menu
       </Link>
 
       <div className="mb-8 mt-4">
-        <h1 className="text-3xl font-extrabold text-[#202020] sm:text-4xl">
+        <h1 className="text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
           {currentCategory.name}
         </h1>
         {currentCategory.description && (
-          <p className="mt-2 max-w-2xl text-sm text-[#777777]">
+          <p className="mt-2 max-w-2xl text-sm text-[#A89F94]">
             {currentCategory.description}
           </p>
         )}

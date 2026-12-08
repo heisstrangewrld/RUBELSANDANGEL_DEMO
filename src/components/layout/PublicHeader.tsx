@@ -28,9 +28,9 @@ export function PublicHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EDE2D4] bg-[#FFF8EF]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#2E2A25] bg-[#111111]/95 backdrop-blur-md">
       {announcement && announcement.trim().length > 0 && (
-        <div className="bg-[#202020] px-4 py-1.5 text-center text-xs font-medium text-[#FFF8EF]">
+        <div className="bg-[#F49A36] px-4 py-1.5 text-center text-xs font-bold text-[#111111]">
           {announcement}
         </div>
       )}
@@ -54,8 +54,8 @@ export function PublicHeader({
                 className={cn(
                   "rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors",
                   active
-                    ? "bg-[#F49A36]/15 text-[#202020]"
-                    : "text-[#555555] hover:bg-white hover:text-[#202020]"
+                    ? "bg-[#F49A36]/15 text-[#F49A36]"
+                    : "text-[#CFC6BA] hover:bg-[#1E1E1E] hover:text-[#FFF8EF]"
                 )}
               >
                 {link.label}
@@ -87,7 +87,7 @@ export function PublicHeader({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D8C9B8] bg-white text-[#202020] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#33302B] bg-[#1E1E1E] text-[#FFF8EF] lg:hidden"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -97,7 +97,7 @@ export function PublicHeader({
 
       {/* Mobile Dropdown Nav */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#EDE2D4] bg-white px-4 py-4 lg:hidden">
+        <div className="border-t border-[#2E2A25] bg-[#181818] px-4 py-4 lg:hidden">
           <div className="mb-3">
             <BranchSelector className="w-full" />
           </div>
@@ -115,8 +115,8 @@ export function PublicHeader({
                   className={cn(
                     "rounded-xl px-3.5 py-2.5 text-sm font-semibold",
                     active
-                      ? "bg-[#F49A36]/15 text-[#202020]"
-                      : "bg-[#FFF8EF] text-[#555555]"
+                      ? "bg-[#F49A36]/15 text-[#F49A36]"
+                      : "bg-[#242424] text-[#CFC6BA]"
                   )}
                 >
                   {link.label}
@@ -126,14 +126,14 @@ export function PublicHeader({
             <Link
               href="/welcome"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-xl bg-[#202020] px-3.5 py-2.5 text-sm font-semibold text-[#FFF8EF]"
+              className="rounded-xl bg-[#F49A36] px-3.5 py-2.5 text-sm font-bold text-[#111111]"
             >
               QR Welcome
             </Link>
             <Link
               href="/rewards"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-xl bg-[#314A37]/10 px-3.5 py-2.5 text-sm font-semibold text-[#314A37]"
+              className="rounded-xl bg-[#314A37]/30 px-3.5 py-2.5 text-sm font-semibold text-emerald-300"
             >
               Rewards
             </Link>

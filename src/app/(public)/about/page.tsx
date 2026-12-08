@@ -44,7 +44,7 @@ export default async function AboutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <div className="rounded-3xl bg-[#202020] p-8 text-[#FFF8EF] sm:p-12">
+      <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-8 text-[#FFF8EF] sm:p-12">
         <BrandLogo size="lg" showMotto dark />
         <h1 className="mt-6 text-3xl font-extrabold sm:text-4xl">
           {aboutContent.headline || "We do food right..."}
@@ -62,15 +62,15 @@ export default async function AboutPage() {
           return (
             <section
               key={section.title}
-              className="rounded-3xl border border-[#EDE2D4] bg-white p-6 shadow-2xs"
+              className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 shadow-2xs"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F49A36]/15 text-[#F49A36]">
                 <Icon className="h-5 w-5" />
               </div>
-              <h2 className="mt-4 text-xl font-extrabold text-[#202020]">
+              <h2 className="mt-4 text-xl font-extrabold text-[#FFF8EF]">
                 {section.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#555555]">
+              <p className="mt-2 text-sm leading-relaxed text-[#CFC6BA]">
                 {section.body}
               </p>
             </section>
@@ -79,8 +79,8 @@ export default async function AboutPage() {
       </div>
 
       {/* Five Lagos Locations */}
-      <section className="mt-12 rounded-3xl border border-[#EDE2D4] bg-white p-6 sm:p-8">
-        <h2 className="text-2xl font-extrabold text-[#202020]">
+      <section className="mt-12 rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 sm:p-8">
+        <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
           Our Five Lagos Locations
         </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -88,10 +88,10 @@ export default async function AboutPage() {
             <Link
               key={b.id}
               href={`/branches/${b.slug}`}
-              className="rounded-2xl border border-[#EDE2D4] bg-[#FFF8EF] p-4 transition hover:border-[#F49A36]"
+              className="rounded-2xl border border-[#33302B] bg-[#242424] p-4 transition hover:border-[#F49A36]"
             >
-              <p className="font-bold text-[#202020]">{b.name}</p>
-              <p className="mt-1 text-xs text-[#666666]">{b.address}</p>
+              <p className="font-bold text-[#FFF8EF]">{b.name}</p>
+              <p className="mt-1 text-xs text-[#A89F94]">{b.address}</p>
             </Link>
           ))}
         </div>

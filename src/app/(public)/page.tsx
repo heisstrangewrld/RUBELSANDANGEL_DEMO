@@ -30,7 +30,7 @@ export default async function HomePage() {
       <HomepageDishShowcase menuItems={menuItems} categories={categories} />
 
       {/* F. OUR PROMISE */}
-      <section className="bg-[#314A37] px-4 py-12 text-white sm:px-6 sm:py-16">
+      <section className="border-y border-[#2E2A25] bg-[#1B2B1F] px-4 py-12 text-white sm:px-6 sm:py-16">
         <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#F49A36]">
@@ -61,13 +61,13 @@ export default async function HomePage() {
             <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
               Verified Feedback
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-[#202020] sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
               What Guests Are Saying
             </h2>
           </div>
           <Link
             href="/reviews"
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#202020] hover:text-[#F49A36]"
+            className="inline-flex items-center gap-1 text-sm font-bold text-[#FFF8EF] hover:text-[#F49A36]"
           >
             Read All Reviews
             <ArrowRight className="h-4 w-4" />
@@ -75,14 +75,14 @@ export default async function HomePage() {
         </div>
 
         {reviews.length === 0 ? (
-          <div className="rounded-3xl border border-[#EDE2D4] bg-white p-8 text-center">
-            <p className="text-sm text-[#777777]">
+          <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-8 text-center">
+            <p className="text-sm text-[#A89F94]">
               Dined with us recently? Share your experience and unlock exclusive
               rewards.
             </p>
             <Link
               href="/payment#review-section"
-              className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#F49A36] px-5 text-xs font-bold text-[#202020]"
+              className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#F49A36] px-5 text-xs font-bold text-[#111111]"
             >
               Leave a Review
             </Link>
@@ -92,7 +92,7 @@ export default async function HomePage() {
             {reviews.map((review) => (
               <div
                 key={review.id}
-                className="rounded-3xl border border-[#EDE2D4] bg-white p-6 shadow-2xs"
+                className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 shadow-2xs"
               >
                 <div className="flex items-center gap-0.5 text-[#F49A36]">
                   {Array.from({ length: 5 }).map((_, idx) => (
@@ -101,15 +101,15 @@ export default async function HomePage() {
                       className={`h-4 w-4 ${
                         idx < review.rating
                           ? "fill-[#F49A36]"
-                          : "text-[#E5DCD0]"
+                          : "text-[#3A352F]"
                       }`}
                     />
                   ))}
                 </div>
-                <p className="mt-3 line-clamp-4 text-sm text-[#444444]">
+                <p className="mt-3 line-clamp-4 text-sm text-[#CFC6BA]">
                   &ldquo;{review.review_text}&rdquo;
                 </p>
-                <p className="mt-4 text-xs font-bold text-[#202020]">
+                <p className="mt-4 text-xs font-bold text-[#FFF8EF]">
                   {review.customer_name}
                   {review.branch?.name ? ` • ${review.branch.name}` : ""}
                 </p>

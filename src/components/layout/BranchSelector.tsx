@@ -27,7 +27,7 @@ export function BranchSelector({
         value={selectedBranch?.slug ?? ""}
         onChange={(e) => selectBranchBySlug(e.target.value)}
         className={cn(
-          "rounded-xl border border-[#D8C9B8] bg-white font-semibold text-[#202020] focus:border-[#F49A36] focus:outline-none",
+          "rounded-xl border border-[#33302B] bg-[#1E1E1E] font-semibold text-[#FFF8EF] focus:border-[#F49A36] focus:outline-none",
           compact ? "h-9 px-2.5 text-xs" : "h-10 px-3 text-sm"
         )}
       >

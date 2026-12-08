@@ -9,7 +9,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
     branch.phone && !branch.phone.toLowerCase().includes("pending");
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl border border-[#EDE2D4] bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex flex-col overflow-hidden rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] shadow-2xs transition hover:-translate-y-0.5 hover:border-[#F49A36]/50 hover:shadow-lg">
       <div className="relative aspect-16/9 w-full bg-linear-to-br from-[#202020] to-[#3A2F26]">
         {branch.image_url ? (
           <Image
@@ -32,24 +32,24 @@ export function BranchCard({ branch }: { branch: Branch }) {
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="space-y-3">
-          <h3 className="text-xl font-extrabold text-[#202020]">
+          <h3 className="text-xl font-extrabold text-[#FFF8EF]">
             {branch.name} Branch
           </h3>
 
-          <p className="flex items-start gap-2 text-sm text-[#555555]">
+          <p className="flex items-start gap-2 text-sm text-[#CFC6BA]">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F49A36]" />
             <span>{branch.address}</span>
           </p>
 
           {branch.opening_hours && (
-            <p className="flex items-start gap-2 text-xs text-[#777777]">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#314A37]" />
+            <p className="flex items-start gap-2 text-xs text-[#A89F94]">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
               <span>{branch.opening_hours}</span>
             </p>
           )}
 
           {hasRealPhone && (
-            <p className="flex items-center gap-2 text-xs font-semibold text-[#202020]">
+            <p className="flex items-center gap-2 text-xs font-semibold text-[#FFF8EF]">
               <Phone className="h-4 w-4 shrink-0 text-[#F49A36]" />
               <span>{branch.phone}</span>
             </p>
@@ -59,7 +59,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
         <div className="mt-5 flex flex-wrap gap-2 pt-3">
           <Link
             href={`/branches/${branch.slug}`}
-            className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[#202020] px-4 text-xs font-bold text-[#FFF8EF] transition hover:bg-[#333333]"
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-[#F49A36] px-4 text-xs font-bold text-[#111111] transition hover:bg-[#e58a24]"
           >
             View Branch
           </Link>
@@ -69,7 +69,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
               href={branch.maps_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3.5 text-xs font-bold text-[#202020] hover:border-[#F49A36]"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#33302B] bg-[#242424] px-3.5 text-xs font-bold text-[#FFF8EF] hover:border-[#F49A36]"
             >
               Directions
               <ExternalLink className="h-3.5 w-3.5" />

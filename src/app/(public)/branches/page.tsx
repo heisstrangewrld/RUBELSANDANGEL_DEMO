@@ -19,10 +19,10 @@ export default async function BranchesPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
           Five Lagos Locations
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#202020] sm:text-4xl">
+        <h1 className="mt-1 text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
           Find a Branch Near You
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#777777]">
+        <p className="mt-2 max-w-2xl text-sm text-[#A89F94]">
           All five Rubels and Angels branches serve the same full menu at the
           same prices. Select your nearest location for directions or WhatsApp
           ordering.

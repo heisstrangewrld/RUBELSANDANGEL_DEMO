@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 export function BrandLogo({
   size = "md",
   showMotto = false,
-  dark = false,
+  dark = true,
   className,
 }: {
   size?: "sm" | "md" | "lg";

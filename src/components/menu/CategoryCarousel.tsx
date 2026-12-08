@@ -34,7 +34,7 @@ export function CategoryCarousel({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#202020]">
+        <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#FFF8EF]">
           {title}
         </h3>
         <div className="hidden items-center gap-1.5 sm:flex">
@@ -42,7 +42,7 @@ export function CategoryCarousel({
             type="button"
             aria-label="Scroll categories left"
             onClick={() => scrollByAmount("left")}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EDE2D4] bg-white text-[#202020] shadow-2xs transition hover:border-[#F49A36] hover:bg-[#FFF8EF]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#33302B] bg-[#1A1A1A] text-[#FFF8EF] shadow-2xs transition hover:border-[#F49A36] hover:bg-[#242424]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -50,7 +50,7 @@ export function CategoryCarousel({
             type="button"
             aria-label="Scroll categories right"
             onClick={() => scrollByAmount("right")}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EDE2D4] bg-white text-[#202020] shadow-2xs transition hover:border-[#F49A36] hover:bg-[#FFF8EF]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#33302B] bg-[#1A1A1A] text-[#FFF8EF] shadow-2xs transition hover:border-[#F49A36] hover:bg-[#242424]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -68,11 +68,11 @@ export function CategoryCarousel({
           className={cn(
             "flex shrink-0 snap-start items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-bold transition-all",
             selectedSlug === "all"
-              ? "border-[#202020] bg-[#202020] text-[#FFF8EF] shadow-sm"
-              : "border-[#EDE2D4] bg-white text-[#444444] hover:border-[#F49A36] hover:text-[#202020]"
+              ? "border-[#F49A36] bg-[#F49A36] text-[#111111] shadow-sm"
+              : "border-[#33302B] bg-[#1A1A1A] text-[#CFC6BA] hover:border-[#F49A36] hover:text-[#FFF8EF]"
           )}
         >
-          <Utensils className="h-3.5 w-3.5 text-[#F49A36]" />
+          <Utensils className="h-3.5 w-3.5 text-current" />
           <span>All Categories</span>
         </motion.button>
 
@@ -88,8 +88,8 @@ export function CategoryCarousel({
               className={cn(
                 "flex shrink-0 snap-start items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-all",
                 active
-                  ? "border-[#F49A36] bg-[#F49A36] text-[#202020] shadow-sm"
-                  : "border-[#EDE2D4] bg-white text-[#444444] hover:border-[#F49A36] hover:bg-[#FFF8EF] hover:text-[#202020]"
+                  ? "border-[#F49A36] bg-[#F49A36] text-[#111111] shadow-sm"
+                  : "border-[#33302B] bg-[#1A1A1A] text-[#CFC6BA] hover:border-[#F49A36] hover:bg-[#242424] hover:text-[#FFF8EF]"
               )}
             >
               <span>{cat.name}</span>
@@ -100,3 +100,4 @@ export function CategoryCarousel({
     </div>
   );
 }
+

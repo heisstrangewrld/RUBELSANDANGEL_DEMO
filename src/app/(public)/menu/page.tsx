@@ -22,10 +22,10 @@ export default async function MenuPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
           Rubels and Angels
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#202020] sm:text-4xl">
+        <h1 className="mt-1 text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
           Our Menu
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#777777]">
+        <p className="mt-2 max-w-2xl text-sm text-[#A89F94]">
           All five Lagos branches share the same menu and prices. Add your
           favourite dishes and send your order directly on WhatsApp.
         </p>

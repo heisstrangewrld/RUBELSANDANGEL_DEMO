@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F49A36",
+  themeColor: "#111111",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -59,7 +59,7 @@ export default async function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${outfit.variable}`}
     >
-      <body className="min-h-screen bg-[#FFF8EF] font-sans text-[#202020] antialiased">
+      <body className="min-h-screen bg-[#111111] font-sans text-[#FFF8EF] antialiased">
         <AppProviders initialBranches={branches}>{children}</AppProviders>
       </body>
     </html>

@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils/cn";
 type BadgeVariant = "orange" | "forest" | "charcoal" | "muted" | "success" | "warning" | "danger";
 
 const badgeVariants: Record<BadgeVariant, string> = {
-  orange: "bg-[#F49A36]/15 text-[#b4640b] border-[#F49A36]/30",
-  forest: "bg-[#314A37]/12 text-[#314A37] border-[#314A37]/25",
-  charcoal: "bg-[#202020] text-[#FFF8EF] border-[#202020]",
-  muted: "bg-[#EDE2D4]/70 text-[#555555] border-[#EDE2D4]",
-  success: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  warning: "bg-amber-50 text-amber-800 border-amber-200",
-  danger: "bg-red-50 text-red-700 border-red-200",
+  orange: "bg-[#F49A36]/15 text-[#F49A36] border-[#F49A36]/30",
+  forest: "bg-[#314A37]/30 text-emerald-300 border-[#314A37]/60",
+  charcoal: "bg-[#262626] text-[#FFF8EF] border-[#3A352F]",
+  muted: "bg-[#242424] text-[#CFC6BA] border-[#33302B]",
+  success: "bg-emerald-950/70 text-emerald-300 border-emerald-800/60",
+  warning: "bg-amber-950/70 text-amber-300 border-amber-800/60",
+  danger: "bg-red-950/70 text-red-300 border-red-800/60",
 };
 
 export function Badge({

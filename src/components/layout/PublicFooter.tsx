@@ -12,7 +12,7 @@ export function PublicFooter({
   socialLinks: SocialLinksSetting;
 }) {
   return (
-    <footer className="border-t border-[#EDE2D4] bg-[#202020] pb-24 text-[#FFF8EF] lg:pb-12">
+    <footer className="border-t border-[#2E2A25] bg-[#0B0B0B] pb-24 text-[#FFF8EF] lg:pb-12">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
