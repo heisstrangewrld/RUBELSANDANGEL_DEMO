@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     const { data, error } = await adminDb
       .from("payment_records")
       .insert({
-        branch_id: parsed.data.branch_id,
+        branch_id: parsed.data.branch_id || null,
         customer_name: parsed.data.customer_name || null,
         customer_reference: parsed.data.customer_reference,
         amount: parsed.data.amount || null,

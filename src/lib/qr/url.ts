@@ -10,7 +10,7 @@ export function getPermanentBaseUrl(): string {
   if (typeof window !== "undefined") {
     return window.location.origin;
   }
-  return "https://rubelsandangels.com";
+  return "https://justfun.com";
 }
 
 export function buildWelcomeQrUrl(branchSlug?: string | null): string {

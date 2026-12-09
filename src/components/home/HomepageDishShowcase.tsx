@@ -73,10 +73,10 @@ export function HomepageDishShowcase({
         <section className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#E50914]">
                 Selected Category
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
                 {categories.find((c) => c.slug === selectedCategory)?.name ??
                   "Category"}
               </h2>
@@ -84,20 +84,20 @@ export function HomepageDishShowcase({
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className="text-xs font-bold text-[#F49A36] hover:underline"
+              className="text-xs font-bold text-[#E50914] hover:underline"
             >
               Show All Sections
             </button>
           </div>
 
           {filteredByCategory.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-[#33302B] bg-[#1A1A1A] p-8 text-center">
-              <p className="text-sm font-semibold text-[#FFF8EF]">
+            <div className="rounded-3xl border border-dashed border-[#2A2A2A] bg-[#1E1E1E] p-8 text-center">
+              <p className="text-sm font-semibold text-white">
                 Dishes for this category can be added in Admin → Menu.
               </p>
               <Link
                 href="/menu"
-                className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#F49A36] px-5 text-xs font-bold text-[#202020]"
+                className="mt-4 inline-flex h-10 items-center rounded-xl bg-[#E50914] px-5 text-xs font-bold text-white"
               >
                 Browse Full Menu
               </Link>
@@ -125,17 +125,17 @@ export function HomepageDishShowcase({
         <section className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F49A36]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914]">
                 <Flame className="h-3.5 w-3.5" />
                 Guest Favourites
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
                 Bestseller Dishes
               </h2>
             </div>
             <Link
               href="/menu"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#FFF8EF] hover:text-[#F49A36]"
+              className="inline-flex items-center gap-1 text-sm font-bold text-white hover:text-[#E50914]"
             >
               View Full Menu
               <ArrowRight className="h-4 w-4" />
@@ -161,21 +161,21 @@ export function HomepageDishShowcase({
 
       {/* Popular Dishes */}
       {popular.length > 0 && (
-        <section className="border-y border-[#2E2A25] bg-[#161616] py-12">
+        <section className="border-y border-[#2A2A2A] bg-[#151515] py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914]">
                   <Star className="h-3.5 w-3.5" />
                   Fresh From Our Kitchen
                 </p>
-                <h2 className="mt-1 text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
+                <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
                   Popular Dishes
                 </h2>
               </div>
               <Link
                 href="/menu"
-                className="inline-flex items-center gap-1 text-sm font-bold text-[#FFF8EF] hover:text-[#F49A36]"
+                className="inline-flex items-center gap-1 text-sm font-bold text-white hover:text-[#E50914]"
               >
                 Explore All
                 <ArrowRight className="h-4 w-4" />
@@ -205,17 +205,17 @@ export function HomepageDishShowcase({
         <section className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F49A36]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914]">
                 <Sparkles className="h-3.5 w-3.5" />
                 Explore More
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#FFF8EF] sm:text-3xl">
+              <h2 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
                 Other Dishes
               </h2>
             </div>
             <Link
               href="/menu"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#FFF8EF] hover:text-[#F49A36]"
+              className="inline-flex items-center gap-1 text-sm font-bold text-white hover:text-[#E50914]"
             >
               Browse Full Menu
               <ArrowRight className="h-4 w-4" />

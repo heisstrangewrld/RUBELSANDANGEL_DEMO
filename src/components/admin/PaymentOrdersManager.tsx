@@ -63,7 +63,7 @@ export function PaymentOrdersManager({
         <p>
           <strong>Important:</strong> Submitting a transfer reference on{" "}
           <code>/payment</code> does not automatically confirm payment. Only
-          confirm records after verifying funds in the Rubels &amp; Angels
+          confirm records after verifying funds in the JUSTFUN
           company bank account.
         </p>
       </div>

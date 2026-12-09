@@ -254,7 +254,7 @@ export function SiteSettingsManager({
               onChange={(e) =>
                 setHome({ ...home, announcement_banner: e.target.value })
               }
-              placeholder="E.g. Now open till 11 PM in Ikeja!"
+              placeholder="E.g. New JUSTFITT & JUSTFUN weekend combos!"
               className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
             />
           </div>

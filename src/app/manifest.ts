@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Rubels and Angels",
-    short_name: "Rubels & Angels",
+    name: "JUSTFUN — Dining & JUSTFITT Fitness",
+    short_name: "JUSTFUN",
     description:
-      "We do food right... Modern Nigerian fast-casual dining across five Lagos locations.",
-    start_url: "/welcome",
+      "JUSTFUN Restaurant & Hospitality and JUSTFITT Gym & Wellness — one connected lifestyle brand.",
+    start_url: "/",
     display: "standalone",
-    background_color: "#FFF8EF",
-    theme_color: "#F49A36",
+    background_color: "#090909",
+    theme_color: "#E50914",
     orientation: "portrait-primary",
     icons: [
       {
@@ -25,4 +25,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
-

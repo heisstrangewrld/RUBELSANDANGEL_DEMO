@@ -1,18 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
+  AlertTriangle,
+  ArrowRight,
   MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
   Trash2,
   X,
-  AlertTriangle,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useBranch, useCart } from "@/components/providers/AppProviders";
-import { BranchSelector } from "@/components/layout/BranchSelector";
+import { useCart } from "@/components/providers/AppProviders";
 import { Button } from "@/components/ui/Button";
 import { formatNaira } from "@/lib/utils/format";
 import { buildWhatsAppOrderUrl } from "@/lib/whatsapp/order";
@@ -33,31 +34,26 @@ export function WhatsAppOrderDrawer({
     removeItem,
     clearCart,
   } = useCart();
-  const { selectedBranch } = useBranch();
   const [instructions, setInstructions] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const effectiveNumber =
-    selectedBranch?.whatsapp_number?.trim() ||
-    whatsappSettings.business_number?.trim() ||
-    "";
 
   const handleCheckoutOnWhatsApp = () => {
     setErrorMsg(null);
     if (items.length === 0) return;
 
-    const branchName = selectedBranch?.name ?? "Lagos Branch";
-    const { url, error } = buildWhatsAppOrderUrl(effectiveNumber, {
-      branchName,
-      items,
-      instructions,
-      greeting: whatsappSettings.default_greeting || "Hello Rubels and Angels!",
-    });
+    const { url, error } = buildWhatsAppOrderUrl(
+      whatsappSettings.business_number,
+      {
+        items,
+        instructions,
+        greeting: whatsappSettings.default_greeting || "Hello JUSTFUN!",
+      }
+    );
 
     if (error || !url) {
       setErrorMsg(
         error ??
-          "Official WhatsApp business number is not configured yet. Please configure it in Admin > Settings."
+          "WhatsApp business number is not configured yet. Please use Online Checkout below."
       );
       return;
     }
@@ -69,10 +65,10 @@ export function WhatsAppOrderDrawer({
     <AnimatePresence>
       {isDrawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#202020]/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
-          aria-label="WhatsApp Order Summary"
+          aria-label="JUSTFUN Order Bag"
         >
           <div
             className="fixed inset-0"
@@ -85,20 +81,20 @@ export function WhatsAppOrderDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#2E2A25] bg-[#141414] text-[#FFF8EF] shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[#2A2A2A] bg-[#090909] text-white shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#2E2A25] bg-[#1A1A1A] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#2A2A2A] bg-[#151515] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F49A36]/15 text-[#F49A36]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E50914]/15 text-[#E50914]">
                   <ShoppingBag className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-[#FFF8EF]">
+                  <h2 className="text-lg font-bold text-white">
                     Your Order ({totalCount})
                   </h2>
-                  <p className="text-xs text-[#A89F94]">
-                    Review items and send via WhatsApp
+                  <p className="text-xs text-[#A1A1A1]">
+                    Checkout online or send via WhatsApp
                   </p>
                 </div>
               </div>
@@ -106,7 +102,7 @@ export function WhatsAppOrderDrawer({
                 type="button"
                 aria-label="Close order drawer"
                 onClick={() => setDrawerOpen(false)}
-                className="rounded-xl p-2 text-[#A89F94] hover:bg-[#242424] hover:text-[#FFF8EF]"
+                className="rounded-xl p-2 text-[#A1A1A1] hover:bg-[#1E1E1E] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -114,22 +110,14 @@ export function WhatsAppOrderDrawer({
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              <div className="mb-4 rounded-2xl border border-[#2E2A25] bg-[#1A1A1A] p-3.5">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#A89F94]">
-                  Ordering From Branch
-                </p>
-                <BranchSelector className="w-full" />
-              </div>
-
               {items.length === 0 ? (
-                <div className="mt-10 rounded-3xl border border-dashed border-[#33302B] bg-[#1A1A1A] p-8 text-center">
-                  <ShoppingBag className="mx-auto h-10 w-10 text-[#F49A36]" />
-                  <h3 className="mt-3 text-base font-bold text-[#FFF8EF]">
+                <div className="mt-10 rounded-3xl border border-dashed border-[#2A2A2A] bg-[#151515] p-8 text-center">
+                  <ShoppingBag className="mx-auto h-10 w-10 text-[#E50914]" />
+                  <h3 className="mt-3 text-base font-bold text-white">
                     Your order list is empty
                   </h3>
-                  <p className="mt-1 text-sm text-[#A89F94]">
-                    Add delicious dishes from our menu to prepare your WhatsApp
-                    order.
+                  <p className="mt-1 text-sm text-[#A1A1A1]">
+                    Add delicious dishes from the JUSTFUN menu to get started.
                   </p>
                 </div>
               ) : (
@@ -137,24 +125,24 @@ export function WhatsAppOrderDrawer({
                   {items.map((item) => (
                     <div
                       key={item.menuItem.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#2E2A25] bg-[#1A1A1A] p-3.5 shadow-2xs"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#2A2A2A] bg-[#1E1E1E] p-3.5"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-bold text-[#FFF8EF]">
+                        <p className="truncate text-sm font-bold text-white">
                           {item.menuItem.name}
                         </p>
-                        <p className="text-xs font-semibold text-[#F49A36]">
+                        <p className="text-xs font-semibold text-[#E50914]">
                           {formatNaira(item.menuItem.price)} each
                         </p>
                         {item.notes && (
-                          <p className="mt-1 text-xs text-[#A89F94]">
+                          <p className="mt-1 text-xs text-[#A1A1A1]">
                             Note: {item.notes}
                           </p>
                         )}
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <div className="flex items-center rounded-xl border border-[#33302B] bg-[#242424]">
+                        <div className="flex items-center rounded-xl border border-[#2A2A2A] bg-[#151515]">
                           <button
                             type="button"
                             aria-label={`Decrease quantity of ${item.menuItem.name}`}
@@ -164,7 +152,7 @@ export function WhatsAppOrderDrawer({
                                 item.quantity - 1
                               )
                             }
-                            className="p-1.5 text-[#FFF8EF] hover:text-[#F49A36]"
+                            className="p-1.5 text-white hover:text-[#E50914]"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -180,7 +168,7 @@ export function WhatsAppOrderDrawer({
                                 item.quantity + 1
                               )
                             }
-                            className="p-1.5 text-[#FFF8EF] hover:text-[#F49A36]"
+                            className="p-1.5 text-white hover:text-[#E50914]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -190,7 +178,7 @@ export function WhatsAppOrderDrawer({
                           type="button"
                           aria-label={`Remove ${item.menuItem.name}`}
                           onClick={() => removeItem(item.menuItem.id)}
-                          className="rounded-lg p-1.5 text-[#A89F94] hover:bg-red-950/50 hover:text-red-400"
+                          className="rounded-lg p-1.5 text-[#A1A1A1] hover:text-[#E50914]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -201,7 +189,7 @@ export function WhatsAppOrderDrawer({
                   <div className="pt-2">
                     <label
                       htmlFor="order-instructions"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#A89F94]"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#A1A1A1]"
                     >
                       Additional Instructions (Optional)
                     </label>
@@ -210,8 +198,8 @@ export function WhatsAppOrderDrawer({
                       rows={3}
                       value={instructions}
                       onChange={(e) => setInstructions(e.target.value)}
-                      placeholder="E.g. Extra pepper, dine-in table 4, or pickup in 20 mins..."
-                      className="w-full rounded-2xl border border-[#33302B] bg-[#1E1E1E] p-3 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
+                      placeholder="E.g. Extra spice, dine-in, or pickup time..."
+                      className="w-full rounded-2xl border border-[#2A2A2A] bg-[#151515] p-3 text-sm text-white placeholder:text-[#666666] focus:border-[#E50914] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -220,7 +208,7 @@ export function WhatsAppOrderDrawer({
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-[#2E2A25] bg-[#1A1A1A] p-5">
+              <div className="border-t border-[#2A2A2A] bg-[#151515] p-5">
                 {errorMsg && (
                   <div className="mb-3 flex items-start gap-2.5 rounded-2xl border border-amber-700/50 bg-amber-950/50 p-3 text-xs text-amber-200">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -229,29 +217,39 @@ export function WhatsAppOrderDrawer({
                 )}
 
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#A89F94]">
+                  <span className="text-sm font-medium text-[#A1A1A1]">
                     Estimated Total
                   </span>
-                  <span className="text-xl font-extrabold text-[#FFF8EF]">
+                  <span className="text-xl font-extrabold text-white">
                     {formatNaira(totalAmount)}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-2">
+                  <Link
+                    href="/order"
+                    onClick={() => setDrawerOpen(false)}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#E50914] px-5 text-sm font-extrabold text-white hover:bg-[#F41B26]"
+                  >
+                    Proceed to Checkout
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+
                   <Button
                     type="button"
                     variant="forest"
-                    size="lg"
+                    size="md"
                     onClick={handleCheckoutOnWhatsApp}
                     className="w-full"
                   >
-                    <MessageCircle className="h-5 w-5" />
+                    <MessageCircle className="h-4 w-4" />
                     Order on WhatsApp
                   </Button>
+
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="py-1.5 text-xs font-semibold text-[#A89F94] hover:text-red-400"
+                    className="py-1.5 text-xs font-semibold text-[#A1A1A1] hover:text-[#E50914]"
                   >
                     Clear order list
                   </button>
@@ -264,4 +262,3 @@ export function WhatsAppOrderDrawer({
     </AnimatePresence>
   );
 }
-

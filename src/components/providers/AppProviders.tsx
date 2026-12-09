@@ -10,7 +10,7 @@ import React, {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
-import type { Branch, CartItem, MenuItem } from "@/types/database";
+import type { CartItem, MenuItem } from "@/types/database";
 
 /* -------------------------------------------------------------------------- */
 /*                                TOAST CONTEXT                               */
@@ -35,27 +35,6 @@ export function useToast() {
   const ctx = useContext(ToastContext);
   if (!ctx) {
     throw new Error("useToast must be used inside AppProviders");
-  }
-  return ctx;
-}
-
-/* -------------------------------------------------------------------------- */
-/*                               BRANCH CONTEXT                               */
-/* -------------------------------------------------------------------------- */
-
-interface BranchContextValue {
-  branches: Branch[];
-  selectedBranch: Branch | null;
-  selectBranchBySlug: (slug: string) => void;
-  selectBranchById: (id: string) => void;
-}
-
-const BranchContext = createContext<BranchContextValue | null>(null);
-
-export function useBranch() {
-  const ctx = useContext(BranchContext);
-  if (!ctx) {
-    throw new Error("useBranch must be used inside AppProviders");
   }
   return ctx;
 }
@@ -95,49 +74,13 @@ export function useCart() {
 /*                                APP PROVIDERS                               */
 /* -------------------------------------------------------------------------- */
 
-const BRANCH_STORAGE_KEY = "ra_selected_branch_slug";
-const CART_STORAGE_KEY = "ra_whatsapp_order_cart";
+const CART_STORAGE_KEY = "justfun_order_cart";
 
-export function AppProviders({
-  children,
-  initialBranches,
-}: {
-  children: React.ReactNode;
-  initialBranches: Branch[];
-}) {
+export function AppProviders({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [items, setItems] = useState<CartItem[]>([]);
   const [isDrawerOpen, setDrawerOpen] = useState(false);
 
-  // Hydrate branch selection from URL ?branch= or localStorage
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const branchParam = params.get("branch");
-      if (
-        branchParam &&
-        initialBranches.some((b) => b.slug === branchParam)
-      ) {
-        setSelectedSlug(branchParam);
-        localStorage.setItem(BRANCH_STORAGE_KEY, branchParam);
-        return;
-      }
-
-      const savedSlug = localStorage.getItem(BRANCH_STORAGE_KEY);
-      if (savedSlug && initialBranches.some((b) => b.slug === savedSlug)) {
-        setSelectedSlug(savedSlug);
-      } else if (initialBranches.length > 0) {
-        setSelectedSlug(initialBranches[0].slug);
-      }
-    } catch {
-      if (initialBranches.length > 0) {
-        setSelectedSlug(initialBranches[0].slug);
-      }
-    }
-  }, [initialBranches]);
-
-  // Hydrate cart from localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -168,34 +111,6 @@ export function AppProviders({
     }, 3800);
   }, []);
 
-  const selectBranchBySlug = useCallback((slug: string) => {
-    setSelectedSlug(slug);
-    try {
-      localStorage.setItem(BRANCH_STORAGE_KEY, slug);
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const selectBranchById = useCallback(
-    (id: string) => {
-      const found = initialBranches.find((b) => b.id === id);
-      if (found) {
-        selectBranchBySlug(found.slug);
-      }
-    },
-    [initialBranches, selectBranchBySlug]
-  );
-
-  const selectedBranch = useMemo(() => {
-    if (!selectedSlug) return initialBranches[0] ?? null;
-    return (
-      initialBranches.find((b) => b.slug === selectedSlug) ??
-      initialBranches[0] ??
-      null
-    );
-  }, [initialBranches, selectedSlug]);
-
   const addItem = useCallback(
     (
       menuItem: Pick<MenuItem, "id" | "name" | "slug" | "price" | "image_url">,
@@ -216,7 +131,7 @@ export function AppProviders({
         return [...prev, { menuItem, quantity, notes: notes?.trim() }];
       });
       showToast({
-        title: "Added to WhatsApp order",
+        title: "Added to order",
         description: `${quantity}x ${menuItem.name}`,
         variant: "success",
       });
@@ -268,77 +183,67 @@ export function AppProviders({
 
   return (
     <ToastContext.Provider value={{ showToast }}>
-      <BranchContext.Provider
+      <CartContext.Provider
         value={{
-          branches: initialBranches,
-          selectedBranch,
-          selectBranchBySlug,
-          selectBranchById,
+          items,
+          totalCount,
+          totalAmount,
+          isDrawerOpen,
+          setDrawerOpen,
+          addItem,
+          updateQuantity,
+          updateNotes,
+          removeItem,
+          clearCart,
         }}
       >
-        <CartContext.Provider
-          value={{
-            items,
-            totalCount,
-            totalAmount,
-            isDrawerOpen,
-            setDrawerOpen,
-            addItem,
-            updateQuantity,
-            updateNotes,
-            removeItem,
-            clearCart,
-          }}
-        >
-          {children}
+        {children}
 
-          {/* Toast Stack */}
-          <div className="pointer-events-none fixed bottom-20 right-4 z-50 flex max-w-sm flex-col gap-2 sm:bottom-6">
-            <AnimatePresence>
-              {toasts.map((toast) => (
-                <motion.div
-                  key={toast.id}
-                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                  className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#2E2A25] bg-[#1E1E1E] p-4 shadow-xl"
-                >
-                  {toast.variant === "success" && (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-                  )}
-                  {toast.variant === "error" && (
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
-                  )}
-                  {toast.variant === "info" && (
-                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#F49A36]" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#FFF8EF]">
-                      {toast.title}
+        {/* Toast Stack */}
+        <div className="pointer-events-none fixed bottom-20 right-4 z-50 flex max-w-sm flex-col gap-2 sm:bottom-6">
+          <AnimatePresence>
+            {toasts.map((toast) => (
+              <motion.div
+                key={toast.id}
+                initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#2A2A2A] bg-[#1E1E1E] p-4 shadow-xl"
+              >
+                {toast.variant === "success" && (
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                )}
+                {toast.variant === "error" && (
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#E50914]" />
+                )}
+                {toast.variant === "info" && (
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#E50914]" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-white">
+                    {toast.title}
+                  </p>
+                  {toast.description && (
+                    <p className="mt-0.5 text-xs text-[#A1A1A1]">
+                      {toast.description}
                     </p>
-                    {toast.description && (
-                      <p className="mt-0.5 text-xs text-[#A89F94]">
-                        {toast.description}
-                      </p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Dismiss notification"
-                    onClick={() =>
-                      setToasts((prev) => prev.filter((t) => t.id !== toast.id))
-                    }
-                    className="rounded-lg p-1 text-[#A89F94] hover:bg-[#2A2A2A] hover:text-[#FFF8EF]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        </CartContext.Provider>
-      </BranchContext.Provider>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  aria-label="Dismiss notification"
+                  onClick={() =>
+                    setToasts((prev) => prev.filter((t) => t.id !== toast.id))
+                  }
+                  className="rounded-lg p-1 text-[#A1A1A1] hover:bg-[#151515] hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      </CartContext.Provider>
     </ToastContext.Provider>
   );
 }
-

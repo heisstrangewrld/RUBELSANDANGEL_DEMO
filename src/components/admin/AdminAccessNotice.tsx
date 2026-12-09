@@ -50,7 +50,7 @@ export function AdminAccessNotice({
           </p>
           <pre className="mt-2 overflow-x-auto rounded-xl bg-[#202020] p-3 text-[11px] text-[#FFF8EF]">
 {`insert into public.profiles (id, full_name, email, role, is_active)
-values ('${userId}', 'Admin', '${userEmail ?? "admin@rubelsandangels.com"}', 'super_admin', true)
+values ('${userId}', 'Admin', '${userEmail ?? "admin@justfun.com"}', 'super_admin', true)
 on conflict (id) do update set role = 'super_admin', is_active = true;`}
           </pre>
         </div>

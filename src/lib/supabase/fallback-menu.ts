@@ -1,7 +1,7 @@
 import type { Category, MenuItem } from "@/types/database";
 
 const CATEGORY_DEFS: Array<{ name: string; slug: string; description: string }> = [
-  { name: "By Popular Demand", slug: "by-popular-demand", description: "Customer favourites ordered daily across Lagos." },
+  { name: "By Popular Demand", slug: "by-popular-demand", description: "Guest favourites ordered daily." },
   { name: "Birthday Package", slug: "birthday-package", description: "Celebration meal bundles and party treats." },
   { name: "Snacks", slug: "snacks", description: "Freshly made savoury snacks and quick bites." },
   { name: "Bread", slug: "bread", description: "Soft, freshly baked loaves and rolls." },
@@ -17,7 +17,7 @@ const CATEGORY_DEFS: Array<{ name: string; slug: string; description: string }> 
   { name: "Crispy World", slug: "crispy-world", description: "Crunchy fried chicken, strips, and wings." },
   { name: "Pizza Menu", slug: "pizza-menu", description: "Hot oven-baked pizzas with signature toppings." },
   { name: "Protein", slug: "protein", description: "Grilled chicken, turkey, beef, asun, and fish." },
-  { name: "Angels Dessert", slug: "angels-dessert", description: "Sweet treats, cakes, and chilled desserts." },
+  { name: "Signature Desserts", slug: "signature-desserts", description: "Sweet treats, cakes, and chilled desserts." },
   { name: "Pasta Fever", slug: "pasta-fever", description: "Jollof spaghetti, creamy alfredo, and stir-fry pasta." },
   { name: "Platters", slug: "platters", description: "Sharing platters for groups, family, and events." },
   { name: "Small Chops", slug: "small-chops", description: "Samosas, spring rolls, puff-puff, and peppered gizzard." },
@@ -214,8 +214,8 @@ export const FALLBACK_MENU_ITEMS: MenuItem[] = [
     id: "00000000-0000-0000-0002-000000000010",
     category_id: catBySlug("burger-party")?.id ?? null,
     category: catBySlug("burger-party"),
-    name: "Angels Double Smash Burger",
-    slug: "angels-double-smash-burger",
+    name: "JUSTFUN Double Smash Burger",
+    slug: "justfun-double-smash-burger",
     description:
       "Two seared beef patties, melted cheddar, caramelized onions, and signature sauce (Sample item).",
     price: 6800,

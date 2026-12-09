@@ -6,7 +6,6 @@ import { Search, UtensilsCrossed } from "lucide-react";
 import { DishCard } from "@/components/menu/DishCard";
 import { CategoryCarousel } from "@/components/menu/CategoryCarousel";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { BranchSelector } from "@/components/layout/BranchSelector";
 import type { Category, MenuItem } from "@/types/database";
 
 export function MenuBrowser({
@@ -56,19 +55,18 @@ export function MenuBrowser({
   return (
     <div className="space-y-10">
       {/* Top Controls */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A89F94]" />
+      <div className="rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] p-4 shadow-2xs">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1A1]" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search jollof, grills, swallow, drinks..."
             aria-label="Search menu"
-            className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] pl-10 pr-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
+            className="h-11 w-full rounded-2xl border border-[#2A2A2A] bg-[#151515] pl-10 pr-4 text-sm text-white placeholder:text-[#666666] focus:border-[#E50914] focus:outline-none"
           />
         </div>
-        <BranchSelector />
       </div>
 
       {/* Category Carousel */}
@@ -86,7 +84,7 @@ export function MenuBrowser({
             <h2 className="text-2xl font-extrabold text-[#FFF8EF]">
               Bestsellers
             </h2>
-            <span className="text-xs font-semibold text-[#F49A36]">
+            <span className="text-xs font-semibold text-[#E50914]">
               Guest Favourites
             </span>
           </div>
@@ -158,16 +156,16 @@ export function MenuBrowser({
                     setSearch("");
                     setSelectedCat("all");
                   }}
-                  className="rounded-xl bg-[#F49A36] px-4 py-2 text-xs font-bold text-[#202020]"
+                  className="rounded-xl bg-[#E50914] px-4 py-2 text-xs font-bold text-white"
                 >
                   Reset Filters
                 </button>
               ) : (
                 <Link
-                  href="/branches"
-                  className="rounded-xl bg-[#202020] px-4 py-2 text-xs font-bold text-white"
+                  href="/justfitt"
+                  className="rounded-xl bg-[#E50914] px-4 py-2 text-xs font-bold text-white"
                 >
-                  View Our 5 Lagos Branches
+                  Explore JUSTFITT Gym
                 </Link>
               )
             }

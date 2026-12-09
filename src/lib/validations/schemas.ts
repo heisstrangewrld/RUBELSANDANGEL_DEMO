@@ -19,7 +19,7 @@ export const reviewSubmissionSchema = z.object({
     .max(20, "Phone number is too long.")
     .optional()
     .or(z.literal("")),
-  branch_id: z.string().uuid("Please select the branch you visited."),
+  branch_id: z.string().uuid().optional().nullable().or(z.literal("")),
   rating: z.coerce
     .number()
     .int()
@@ -35,7 +35,7 @@ export const reviewSubmissionSchema = z.object({
 });
 
 export const paymentClaimSchema = z.object({
-  branch_id: z.string().uuid("Please select a branch."),
+  branch_id: z.string().uuid().optional().nullable().or(z.literal("")),
   customer_name: z.string().trim().max(80).optional().or(z.literal("")),
   customer_reference: z
     .string()
@@ -99,10 +99,42 @@ export const rewardCampaignSchema = z.object({
   is_active: z.boolean().default(true),
 });
 
+export const gymApplicationSchema = z.object({
+  plan_id: z.string().optional().nullable(),
+  plan_name: z.string().trim().min(2, "Please select a membership plan."),
+  full_name: z.string().trim().min(2, "Please enter your full name.").max(100),
+  email: z.string().trim().email("Please enter a valid email address."),
+  phone: z.string().trim().min(7, "Please enter a valid phone number.").max(25),
+  fitness_goal: z.string().trim().max(300).optional().or(z.literal("")),
+  preferred_start_date: z.string().trim().optional().or(z.literal("")),
+});
+
+export const restaurantOrderSchema = z.object({
+  customer_name: z.string().trim().min(2, "Please enter your name.").max(100),
+  customer_phone: z.string().trim().min(7, "Please enter a valid phone number.").max(25),
+  customer_email: z.string().trim().email("Invalid email.").optional().or(z.literal("")),
+  fulfillment_type: z.enum(["dine_in", "pickup", "delivery"]).default("pickup"),
+  delivery_address: z.string().trim().max(300).optional().or(z.literal("")),
+  instructions: z.string().trim().max(500).optional().or(z.literal("")),
+  items: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        price: z.number().nonnegative(),
+        quantity: z.number().int().positive(),
+        notes: z.string().optional(),
+      })
+    )
+    .min(1, "Your order must contain at least one item."),
+});
+
 export type ReviewSubmissionInput = z.infer<typeof reviewSubmissionSchema>;
 export type PaymentClaimInput = z.infer<typeof paymentClaimSchema>;
 export type MenuItemInput = z.infer<typeof menuItemSchema>;
 export type CategoryInput = z.infer<typeof categorySchema>;
 export type BranchInput = z.infer<typeof branchSchema>;
 export type RewardCampaignInput = z.infer<typeof rewardCampaignSchema>;
+export type GymApplicationInput = z.infer<typeof gymApplicationSchema>;
+export type RestaurantOrderInput = z.infer<typeof restaurantOrderSchema>;
 

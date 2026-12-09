@@ -12,17 +12,17 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#F49A36] text-[#111111] hover:bg-[#e58a24] active:scale-[0.98] shadow-sm",
+    "bg-[#E50914] text-white hover:bg-[#F41B26] active:scale-[0.98] shadow-sm",
   secondary:
-    "border border-[#33302B] bg-[#242424] text-[#FFF8EF] hover:bg-[#2F2F2F] active:scale-[0.98] shadow-sm",
+    "border border-[#2A2A2A] bg-[#1E1E1E] text-white hover:bg-[#262626] active:scale-[0.98] shadow-sm",
   forest:
     "bg-[#314A37] text-white hover:bg-[#3b5942] active:scale-[0.98] shadow-sm",
   outline:
-    "border border-[#33302B] bg-[#1A1A1A] text-[#FFF8EF] hover:bg-[#242424] active:scale-[0.98]",
+    "border border-[#2A2A2A] bg-[#151515] text-white hover:border-[#E50914]/60 hover:bg-[#1E1E1E] active:scale-[0.98]",
   ghost:
-    "bg-transparent text-[#FFF8EF] hover:bg-[#242424] active:scale-[0.98]",
+    "bg-transparent text-white hover:bg-[#1E1E1E] active:scale-[0.98]",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 active:scale-[0.98] shadow-sm",
+    "bg-red-700 text-white hover:bg-red-800 active:scale-[0.98] shadow-sm",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F49A36] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+          "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E50914] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
           variantClasses[variant],
           sizeClasses[size],
           className
@@ -65,4 +65,3 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 );
 Button.displayName = "Button";
-

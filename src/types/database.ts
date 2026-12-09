@@ -210,3 +210,87 @@ export interface CartItem {
   notes?: string;
 }
 
+export type MembershipBillingCycle =
+  | "daily"
+  | "weekly"
+  | "monthly"
+  | "quarterly"
+  | "annual";
+
+export type MembershipApplicationStatus =
+  | "pending"
+  | "active"
+  | "paused"
+  | "cancelled";
+
+export type RestaurantOrderStatus =
+  | "pending"
+  | "confirmed"
+  | "preparing"
+  | "ready"
+  | "completed"
+  | "cancelled";
+
+export interface GymMembershipPlan {
+  id: string;
+  name: string;
+  slug: string;
+  tagline: string | null;
+  price: number;
+  billing_cycle: MembershipBillingCycle;
+  benefits: string[];
+  is_featured: boolean;
+  is_active: boolean;
+  sort_order: number;
+  is_placeholder?: boolean;
+}
+
+export interface GymProgramme {
+  id: string;
+  title: string;
+  slug: string;
+  summary: string | null;
+  intensity: string | null;
+  schedule_note: string | null;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export interface GymApplication {
+  id: string;
+  user_id: string | null;
+  plan_id: string | null;
+  plan_name: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  fitness_goal: string | null;
+  preferred_start_date: string | null;
+  status: MembershipApplicationStatus;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface RestaurantOrder {
+  id: string;
+  order_number: string;
+  user_id: string | null;
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string | null;
+  fulfillment_type: "dine_in" | "pickup" | "delivery";
+  delivery_address: string | null;
+  items: Array<{
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+    notes?: string;
+  }>;
+  total_amount: number;
+  instructions: string | null;
+  channel: "web" | "whatsapp";
+  status: RestaurantOrderStatus;
+  created_at: string;
+}
+

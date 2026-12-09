@@ -42,18 +42,18 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#111111] px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-8 shadow-xl">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#090909] px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] p-8 shadow-xl">
         <div className="flex flex-col items-center text-center">
-          <BrandLogo size="md" showMotto />
-          <div className="mt-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#242424] text-[#F49A36] ring-1 ring-[#33302B]">
+          <BrandLogo brand="JUSTFUN" size="md" showTagline />
+          <div className="mt-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#151515] text-[#E50914] ring-1 ring-[#2A2A2A]">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-[#FFF8EF]">
+          <h1 className="mt-4 text-2xl font-extrabold text-white">
             Admin Portal Sign In
           </h1>
-          <p className="mt-1 text-xs text-[#A89F94]">
-            Authorised Rubels and Angels staff and administrators only.
+          <p className="mt-1 text-xs text-[#A1A1A1]">
+            Authorised JUSTFUN &amp; JUSTFITT staff and administrators only.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
           <div>
             <label
               htmlFor="admin-email"
-              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
+              className="mb-1.5 block text-xs font-bold text-white"
             >
               Email Address
             </label>
@@ -77,15 +77,15 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@rubelsandangels.com"
-              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
+              placeholder="admin@justfun.com"
+              className="h-11 w-full rounded-2xl border border-[#2A2A2A] bg-[#151515] px-4 text-sm text-white placeholder:text-[#666666] focus:border-[#E50914] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="admin-password"
-              className="mb-1.5 block text-xs font-bold text-[#FFF8EF]"
+              className="mb-1.5 block text-xs font-bold text-white"
             >
               Password
             </label>
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="h-11 w-full rounded-2xl border border-[#33302B] bg-[#242424] px-4 text-sm text-[#FFF8EF] placeholder:text-[#777777] focus:border-[#F49A36] focus:outline-none"
+              className="h-11 w-full rounded-2xl border border-[#2A2A2A] bg-[#151515] px-4 text-sm text-white placeholder:text-[#666666] focus:border-[#E50914] focus:outline-none"
             />
           </div>
 

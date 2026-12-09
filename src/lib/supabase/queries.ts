@@ -6,8 +6,9 @@ import {
 import type {
   AboutContentSetting,
   BankDetailsSetting,
-  Branch,
   Category,
+  GymMembershipPlan,
+  GymProgramme,
   HomepageContentSetting,
   MenuItem,
   Promotion,
@@ -17,126 +18,43 @@ import type {
   WhatsAppSettings,
 } from "@/types/database";
 
-const FALLBACK_BRANCHES: Branch[] = [
-  {
-    id: "00000000-0000-0000-0000-000000000001",
-    name: "Surulere",
-    slug: "surulere",
-    address: "No. 52 Ogunlana Drive, Surulere, Lagos, Nigeria.",
-    phone: "Pending verification",
-    whatsapp_number: null,
-    opening_hours: "Mon - Sun: 9:00 AM - 10:00 PM (Placeholder)",
-    maps_url:
-      "https://www.google.com/maps/search/?api=1&query=52+Ogunlana+Drive+Surulere+Lagos+Nigeria",
-    image_url: null,
-    is_active: true,
-    sort_order: 1,
-    created_at: "",
-    updated_at: "",
-  },
-  {
-    id: "00000000-0000-0000-0000-000000000002",
-    name: "Akoka",
-    slug: "akoka",
-    address: "No. 11 University Road, Akoka, Yaba, Lagos, Nigeria.",
-    phone: "Pending verification",
-    whatsapp_number: null,
-    opening_hours: "Mon - Sun: 9:00 AM - 10:00 PM (Placeholder)",
-    maps_url:
-      "https://www.google.com/maps/search/?api=1&query=11+University+Road+Akoka+Yaba+Lagos+Nigeria",
-    image_url: null,
-    is_active: true,
-    sort_order: 2,
-    created_at: "",
-    updated_at: "",
-  },
-  {
-    id: "00000000-0000-0000-0000-000000000003",
-    name: "Festac",
-    slug: "festac",
-    address: "Plot 24, Festac Access Road, Amuwo Odofin, Lagos, Nigeria.",
-    phone: "Pending verification",
-    whatsapp_number: null,
-    opening_hours: "Mon - Sun: 9:00 AM - 10:00 PM (Placeholder)",
-    maps_url:
-      "https://www.google.com/maps/search/?api=1&query=Plot+24+Festac+Access+Road+Amuwo+Odofin+Lagos+Nigeria",
-    image_url: null,
-    is_active: true,
-    sort_order: 3,
-    created_at: "",
-    updated_at: "",
-  },
-  {
-    id: "00000000-0000-0000-0000-000000000004",
-    name: "Ajao Estate",
-    slug: "ajao-estate",
-    address: "No. 42 Osolo Way, Off Airport Road, Ajao Estate, Lagos, Nigeria.",
-    phone: "Pending verification",
-    whatsapp_number: null,
-    opening_hours: "Mon - Sun: 9:00 AM - 10:00 PM (Placeholder)",
-    maps_url:
-      "https://www.google.com/maps/search/?api=1&query=42+Osolo+Way+Ajao+Estate+Lagos+Nigeria",
-    image_url: null,
-    is_active: true,
-    sort_order: 4,
-    created_at: "",
-    updated_at: "",
-  },
-  {
-    id: "00000000-0000-0000-0000-000000000005",
-    name: "Ikeja",
-    slug: "ikeja",
-    address: "No. 27 Oba Akran, Ikeja, Lagos, Nigeria.",
-    phone: "Pending verification",
-    whatsapp_number: null,
-    opening_hours: "Mon - Sun: 9:00 AM - 10:00 PM (Placeholder)",
-    maps_url:
-      "https://www.google.com/maps/search/?api=1&query=27+Oba+Akran+Ikeja+Lagos+Nigeria",
-    image_url: null,
-    is_active: true,
-    sort_order: 5,
-    created_at: "",
-    updated_at: "",
-  },
-];
-
 const DEFAULT_BANK_DETAILS: BankDetailsSetting = {
   bank_name: "Pending Official Bank Name (Configure in Admin)",
-  account_name: "Rubels and Angels (Pending Verification)",
+  account_name: "JUSTFUN (Pending Verification)",
   account_number: "0000000000",
   instructions:
-    "Transfer your bill total to the official Rubels and Angels company account above. Show your transfer receipt to your server or submit your reference below for verification.",
-  support_contact: "Ask your branch host or update support contact in Admin",
+    "Transfer your order total to the official JUSTFUN company account above and submit your transfer reference below for verification.",
+  support_contact: "Update official support contact in Admin > Settings",
   is_placeholder: true,
 };
 
 const DEFAULT_WHATSAPP: WhatsAppSettings = {
   business_number: "",
-  default_greeting: "Hello Rubels and Angels!",
+  default_greeting: "Hello JUSTFUN!",
   support_contact: "",
   is_configured: false,
 };
 
 const DEFAULT_ABOUT: AboutContentSetting = {
-  headline: "We do food right...",
+  headline: "Dining, Fitness & Lifestyle — Connected.",
   our_story:
-    "Placeholder — Update Rubels and Angels authentic story in Admin > Settings.",
+    "Placeholder — Update JUSTFUN's authentic brand story in Admin > Settings.",
   food_philosophy:
-    "Placeholder — Share our culinary standards, fresh ingredients, and Nigerian hospitality philosophy.",
+    "Placeholder — Share JUSTFUN's culinary standards, fresh ingredients, and modern hospitality philosophy.",
   quality_commitment:
-    "Placeholder — Describe our kitchen hygiene, sourcing, and consistency across all five Lagos branches.",
+    "Placeholder — Describe our kitchen hygiene, sourcing, and consistent dining & gym experience.",
   restaurant_experience:
-    "Placeholder — Highlight our dine-in ambiance, fast-casual service, and convenient WhatsApp ordering.",
+    "Placeholder — Highlight the seamless connection between JUSTFUN dining and JUSTFITT fitness.",
 };
 
 const DEFAULT_HOMEPAGE: HomepageContentSetting = {
-  hero_title: "RUBELS AND ANGELS",
-  hero_motto: "We do food right...",
+  hero_title: "JUSTFUN",
+  hero_motto: "Eat Well. Train Hard. Live Better.",
   hero_subtitle:
-    "Modern Nigerian fast-casual dining across five Lagos locations. Freshly prepared meals, effortless QR dining, and fast WhatsApp ordering.",
-  promise_title: "Our Promise",
+    "A unified lifestyle destination combining elevated dining and hospitality at JUSTFUN with modern strength, conditioning, and wellness at JUSTFITT.",
+  promise_title: "Why JUSTFUN + JUSTFITT",
   promise_body:
-    "Every dish is prepared with care, bold flavour, and warm Lagos hospitality across Surulere, Akoka, Festac, Ajao Estate, and Ikeja.",
+    "Great nutrition and purposeful movement belong together. Enjoy chef-crafted meals at JUSTFUN and reach your fitness goals at JUSTFITT — all under one roof.",
   announcement_banner: "",
 };
 
@@ -148,40 +66,149 @@ const DEFAULT_SOCIAL: SocialLinksSetting = {
   email: "",
 };
 
-export async function getActiveBranches(): Promise<Branch[]> {
-  if (!hasSupabaseEnv()) return FALLBACK_BRANCHES;
+export const DEFAULT_GYM_MEMBERSHIPS: GymMembershipPlan[] = [
+  {
+    id: "placeholder-day-pass",
+    name: "Day Pass (Placeholder)",
+    slug: "day-pass",
+    tagline: "Single-day full gym floor access",
+    price: 0,
+    billing_cycle: "daily",
+    benefits: [
+      "Full access to strength & cardio zones (Editable)",
+      "Locker room & shower access",
+      "Pricing to be confirmed by JUSTFITT management",
+    ],
+    is_featured: false,
+    is_active: true,
+    sort_order: 1,
+    is_placeholder: true,
+  },
+  {
+    id: "placeholder-monthly",
+    name: "Monthly All-Access (Placeholder)",
+    slug: "monthly-all-access",
+    tagline: "Unlimited gym & group fitness access",
+    price: 0,
+    billing_cycle: "monthly",
+    benefits: [
+      "Unlimited access to all JUSTFITT training zones (Editable)",
+      "Group fitness & conditioning sessions",
+      "Initial fitness orientation",
+      "JUSTFUN member dining perks (configurable)",
+    ],
+    is_featured: true,
+    is_active: true,
+    sort_order: 2,
+    is_placeholder: true,
+  },
+  {
+    id: "placeholder-pt-pro",
+    name: "Personal Training Plus (Placeholder)",
+    slug: "personal-training-plus",
+    tagline: "Dedicated coaching + full facility access",
+    price: 0,
+    billing_cycle: "monthly",
+    benefits: [
+      "Everything in Monthly All-Access (Editable)",
+      "1-on-1 personal trainer sessions",
+      "Custom workout & nutrition alignment",
+      "Priority booking & progress check-ins",
+    ],
+    is_featured: false,
+    is_active: true,
+    sort_order: 3,
+    is_placeholder: true,
+  },
+];
+
+export const DEFAULT_GYM_PROGRAMMES: GymProgramme[] = [
+  {
+    id: "prog-strength",
+    title: "Strength Training",
+    slug: "strength-training",
+    summary:
+      "Structured compound lifting, progressive overload, and functional strength zones (Editable placeholder).",
+    intensity: "All Levels",
+    schedule_note: "Schedule configurable",
+    is_active: true,
+    sort_order: 1,
+  },
+  {
+    id: "prog-weight",
+    title: "Weight Training",
+    slug: "weight-training",
+    summary:
+      "Free weights, Olympic platforms, and targeted hypertrophy equipment for muscle development (Editable placeholder).",
+    intensity: "Beginner – Pro",
+    schedule_note: "Open gym & guided",
+    is_active: true,
+    sort_order: 2,
+  },
+  {
+    id: "prog-cardio",
+    title: "Cardio & Conditioning",
+    slug: "cardio-conditioning",
+    summary:
+      "High-energy endurance, HIIT intervals, and metabolic conditioning to boost stamina (Editable placeholder).",
+    intensity: "Moderate – High",
+    schedule_note: "Daily sessions",
+    is_active: true,
+    sort_order: 3,
+  },
+  {
+    id: "prog-pt",
+    title: "Personal Training",
+    slug: "personal-training",
+    summary:
+      "One-on-one coaching tailored to your body, goals, and schedule (Editable placeholder).",
+    intensity: "Customised",
+    schedule_note: "By appointment",
+    is_active: true,
+    sort_order: 4,
+  },
+  {
+    id: "prog-general",
+    title: "General Fitness & Wellness",
+    slug: "general-fitness",
+    summary:
+      "Balanced mobility, core stability, and active lifestyle training paired with JUSTFUN nutrition (Editable placeholder).",
+    intensity: "Accessible",
+    schedule_note: "Flexible hours",
+    is_active: true,
+    sort_order: 5,
+  },
+];
+
+export async function getGymMemberships(): Promise<GymMembershipPlan[]> {
+  if (!hasSupabaseEnv()) return DEFAULT_GYM_MEMBERSHIPS;
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
-      .from("branches")
+      .from("gym_memberships")
       .select("*")
       .eq("is_active", true)
       .order("sort_order", { ascending: true });
-    if (error || !data || data.length === 0) return FALLBACK_BRANCHES;
-    return data as Branch[];
+    if (error || !data || data.length === 0) return DEFAULT_GYM_MEMBERSHIPS;
+    return data as GymMembershipPlan[];
   } catch {
-    return FALLBACK_BRANCHES;
+    return DEFAULT_GYM_MEMBERSHIPS;
   }
 }
 
-export async function getBranchBySlug(slug: string): Promise<Branch | null> {
-  if (!hasSupabaseEnv()) {
-    return FALLBACK_BRANCHES.find((b) => b.slug === slug) ?? null;
-  }
+export async function getGymProgrammes(): Promise<GymProgramme[]> {
+  if (!hasSupabaseEnv()) return DEFAULT_GYM_PROGRAMMES;
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase
-      .from("branches")
+      .from("gym_programmes")
       .select("*")
-      .eq("slug", slug)
       .eq("is_active", true)
-      .maybeSingle();
-    if (error || !data) {
-      return FALLBACK_BRANCHES.find((b) => b.slug === slug) ?? null;
-    }
-    return data as Branch;
+      .order("sort_order", { ascending: true });
+    if (error || !data || data.length === 0) return DEFAULT_GYM_PROGRAMMES;
+    return data as GymProgramme[];
   } catch {
-    return FALLBACK_BRANCHES.find((b) => b.slug === slug) ?? null;
+    return DEFAULT_GYM_PROGRAMMES;
   }
 }
 

@@ -1,59 +1,64 @@
 import React from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 
 export function BrandLogo({
+  brand = "JUSTFUN",
   size = "md",
-  showMotto = false,
-  dark = true,
+  showTagline = false,
   className,
 }: {
+  brand?: "JUSTFUN" | "JUSTFITT";
   size?: "sm" | "md" | "lg";
-  showMotto?: boolean;
-  dark?: boolean;
+  showTagline?: boolean;
   className?: string;
 }) {
-  const imgSize =
+  const badgeSize =
     size === "sm"
-      ? "h-10 w-10"
+      ? "h-9 w-9 text-xs rounded-xl"
       : size === "lg"
-      ? "h-16 w-16 sm:h-20 sm:w-20"
-      : "h-12 w-12";
+      ? "h-12 w-12 text-sm rounded-2xl"
+      : "h-10 w-10 text-xs rounded-xl";
+
+  const titleSize =
+    size === "lg"
+      ? "text-xl sm:text-2xl"
+      : size === "sm"
+      ? "text-base"
+      : "text-lg";
 
   return (
-    <div className={cn("inline-flex items-center gap-3", className)}>
-      <div className={cn("relative shrink-0", imgSize)}>
-        <Image
-          src="/images/logo.png"
-          alt="Rubels and Angels Logo"
-          fill
-          sizes="(max-width: 640px) 64px, 80px"
-          className="object-contain"
-          priority
-        />
+    <div className={cn("inline-flex items-center gap-2.5", className)}>
+      <div
+        className={cn(
+          "flex shrink-0 items-center justify-center bg-[#E50914] font-display font-black tracking-tighter text-white shadow-sm",
+          badgeSize
+        )}
+        aria-hidden="true"
+      >
+        {brand === "JUSTFITT" ? "JF+" : "JF"}
       </div>
-      <div className="leading-tight">
+      <div className="leading-none">
         <span
           className={cn(
-            "block font-display font-extrabold tracking-tight",
-            size === "lg"
-              ? "text-xl sm:text-2xl"
-              : size === "sm"
-              ? "text-sm sm:text-base"
-              : "text-base sm:text-lg",
-            dark ? "text-[#FFF8EF]" : "text-[#202020]"
+            "block font-display font-black tracking-tight text-white",
+            titleSize
           )}
         >
-          RUBELS AND ANGELS
+          {brand === "JUSTFITT" ? (
+            <>
+              JUST<span className="text-[#E50914]">FITT</span>
+            </>
+          ) : (
+            <>
+              JUST<span className="text-[#E50914]">FUN</span>
+            </>
+          )}
         </span>
-        {showMotto && (
-          <span
-            className={cn(
-              "block text-xs font-medium italic",
-              dark ? "text-[#F49A36]" : "text-[#777777]"
-            )}
-          >
-            We do food right...
+        {showTagline && (
+          <span className="mt-1 block text-[11px] font-medium tracking-wide text-[#A1A1A1]">
+            {brand === "JUSTFITT"
+              ? "Fitness · Strength · Wellness"
+              : "Dining · Fitness · Lifestyle"}
           </span>
         )}
       </div>

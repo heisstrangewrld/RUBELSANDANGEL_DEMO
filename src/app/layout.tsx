@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { getActiveBranches } from "@/lib/supabase/queries";
 import { getPermanentBaseUrl } from "@/lib/qr/url";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -20,49 +19,46 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(getPermanentBaseUrl()),
   title: {
-    default: "Rubels and Angels | We do food right...",
-    template: "%s | Rubels and Angels",
+    default: "JUSTFUN | Dining, Hospitality & JUSTFITT Fitness",
+    template: "%s | JUSTFUN",
   },
   description:
-    "Modern Nigerian fast-casual dining across five Lagos branches: Surulere, Akoka, Festac, Ajao Estate, and Ikeja. Explore our menu, order on WhatsApp, or pay & review.",
+    "JUSTFUN is a modern lifestyle brand combining elevated dining & hospitality with JUSTFITT — our dedicated gym, fitness, and wellness division.",
   openGraph: {
-    title: "Rubels and Angels — We do food right...",
+    title: "JUSTFUN — Dining, Hospitality & JUSTFITT Fitness",
     description:
-      "Discover delicious Nigerian meals across our five Lagos locations. Explore our menu and order effortlessly via WhatsApp.",
+      "Explore the JUSTFUN restaurant menu, order online, and train at JUSTFITT — two connected lifestyle experiences.",
     type: "website",
     locale: "en_NG",
-    siteName: "Rubels and Angels",
+    siteName: "JUSTFUN",
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
-    title: "Rubels & Angels",
+    statusBarStyle: "black-translucent",
+    title: "JUSTFUN",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111111",
+  themeColor: "#090909",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const branches = await getActiveBranches();
-
   return (
     <html
       lang="en"
       className={`${plusJakarta.variable} ${outfit.variable}`}
     >
-      <body className="min-h-screen bg-[#111111] font-sans text-[#FFF8EF] antialiased">
-        <AppProviders initialBranches={branches}>{children}</AppProviders>
+      <body className="min-h-screen bg-[#090909] font-sans text-white antialiased">
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
 }
-

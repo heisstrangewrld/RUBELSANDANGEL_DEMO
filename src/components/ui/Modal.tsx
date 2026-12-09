@@ -44,24 +44,24 @@ export function Modal({
       />
       <div
         className={cn(
-          "relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6 text-[#FFF8EF] shadow-2xl sm:max-w-lg sm:rounded-3xl",
+          "relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-3xl border border-[#2A2A2A] bg-[#1E1E1E] p-6 text-white shadow-2xl sm:max-w-lg sm:rounded-3xl",
           className
         )}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="modal-title" className="text-xl font-bold text-[#FFF8EF]">
+            <h2 id="modal-title" className="text-xl font-bold text-white">
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-[#A89F94]">{description}</p>
+              <p className="mt-1 text-sm text-[#A1A1A1]">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-xl p-2 text-[#A89F94] hover:bg-[#242424] hover:text-[#FFF8EF]"
+            className="rounded-xl p-2 text-[#A1A1A1] hover:bg-[#151515] hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>

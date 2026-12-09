@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
     const fingerprint = crypto
       .createHash("sha256")
-      .update(`${ip}:${parsed.data.branch_id}`)
+      .update(`${ip}:justfun`)
       .digest("hex")
       .slice(0, 24);
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "You have already submitted feedback for this branch recently. Thank you!",
+            "You have already submitted feedback recently. Thank you!",
         },
         { status: 429 }
       );
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
         customer_name: parsed.data.customer_name,
         customer_email: parsed.data.customer_email || null,
         customer_phone: parsed.data.customer_phone || null,
-        branch_id: parsed.data.branch_id,
+        branch_id: parsed.data.branch_id || null,
         rating: parsed.data.rating,
         review_text: parsed.data.review_text,
         status: "pending",

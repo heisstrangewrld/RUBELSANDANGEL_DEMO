@@ -165,7 +165,7 @@ export function QrCodeManager({
             required
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            placeholder="e.g. Surulere Table Tent QR"
+            placeholder="e.g. JUSTFUN Table Tent QR"
             className="h-10 w-full rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-sm"
           />
         </div>
@@ -242,7 +242,7 @@ export function QrCodeManager({
                     />
                   </div>
                   <p className="mt-3 text-center font-display text-xs font-extrabold tracking-wide text-[#202020]">
-                    RUBELS AND ANGELS
+                    JUSTFUN
                   </p>
                   <p className="text-[11px] italic text-[#777777]">
                     Scan to order or pay &amp; review

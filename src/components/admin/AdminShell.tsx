@@ -61,7 +61,7 @@ export function AdminShell({
   const SidebarContent = (
     <div className="flex h-full flex-col bg-[#202020] text-[#FFF8EF]">
       <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-        <BrandLogo size="sm" dark />
+        <BrandLogo brand="JUSTFUN" size="sm" />
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
@@ -163,7 +163,7 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-sm font-bold text-[#202020]">
-              Rubels &amp; Angels Admin
+              JUSTFUN &amp; JUSTFITT Admin
             </span>
           </div>
 

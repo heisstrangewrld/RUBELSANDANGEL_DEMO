@@ -152,7 +152,7 @@ export function ReviewModerationManager({
                     [rev.id]: e.target.value,
                   }))
                 }
-                placeholder="Optional public reply from Rubels & Angels..."
+                placeholder="Optional public reply from JUSTFUN..."
                 className="h-9 flex-1 rounded-xl border border-[#D8C9B8] bg-[#FFF8EF] px-3 text-xs"
               />
               <Button

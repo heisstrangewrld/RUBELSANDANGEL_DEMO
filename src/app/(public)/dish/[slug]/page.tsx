@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: dish.name,
     description:
-      dish.description || `${dish.name} — available at Rubels and Angels.`,
+      dish.description || `${dish.name} — available at JUSTFUN.`,
   };
 }
 
@@ -52,7 +52,7 @@ export default async function DishDetailPage({
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
         {/* Image */}
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] shadow-sm">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] shadow-sm">
           {dish.image_url ? (
             <Image
               src={dish.image_url}
@@ -63,7 +63,7 @@ export default async function DishDetailPage({
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#242424] to-[#1A1A1A] text-[#F49A36]/70">
+            <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-[#1E1E1E] to-[#151515] text-[#E50914]/70">
               <Utensils className="h-14 w-14 opacity-70" />
               <span className="mt-2 text-xs font-semibold uppercase tracking-wider">
                 Official Dish Photo Pending
@@ -82,12 +82,12 @@ export default async function DishDetailPage({
             )}
             {dish.is_bestseller && (
               <Badge variant="charcoal">
-                <Flame className="h-3 w-3 text-[#F49A36]" />
+                <Flame className="h-3 w-3 text-[#E50914]" />
                 Bestseller
               </Badge>
             )}
             {dish.is_popular && (
-              <Badge variant="orange">
+              <Badge variant="red">
                 <Star className="h-3 w-3" />
                 Popular
               </Badge>
@@ -104,10 +104,10 @@ export default async function DishDetailPage({
           </div>
 
           <div>
-            <h1 className="text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
+            <h1 className="text-3xl font-extrabold text-white sm:text-4xl">
               {dish.name}
             </h1>
-            <p className="mt-2 text-2xl font-extrabold text-[#F49A36]">
+            <p className="mt-2 text-2xl font-extrabold text-[#E50914]">
               {formatNaira(dish.price)}
             </p>
           </div>

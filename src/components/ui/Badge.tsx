@@ -1,13 +1,14 @@
 import React from "react";
 import { cn } from "@/lib/utils/cn";
 
-type BadgeVariant = "orange" | "forest" | "charcoal" | "muted" | "success" | "warning" | "danger";
+type BadgeVariant = "red" | "orange" | "forest" | "charcoal" | "muted" | "success" | "warning" | "danger";
 
 const badgeVariants: Record<BadgeVariant, string> = {
-  orange: "bg-[#F49A36]/15 text-[#F49A36] border-[#F49A36]/30",
+  red: "bg-[#E50914]/15 text-[#FF4D58] border-[#E50914]/35",
+  orange: "bg-[#E50914]/15 text-[#FF4D58] border-[#E50914]/35",
   forest: "bg-[#314A37]/30 text-emerald-300 border-[#314A37]/60",
-  charcoal: "bg-[#262626] text-[#FFF8EF] border-[#3A352F]",
-  muted: "bg-[#242424] text-[#CFC6BA] border-[#33302B]",
+  charcoal: "bg-[#151515] text-white border-[#2A2A2A]",
+  muted: "bg-[#1E1E1E] text-[#A1A1A1] border-[#2A2A2A]",
   success: "bg-emerald-950/70 text-emerald-300 border-emerald-800/60",
   warning: "bg-amber-950/70 text-amber-300 border-amber-800/60",
   danger: "bg-red-950/70 text-red-300 border-red-800/60",
@@ -15,7 +16,7 @@ const badgeVariants: Record<BadgeVariant, string> = {
 
 export function Badge({
   children,
-  variant = "orange",
+  variant = "red",
   className,
 }: {
   children: React.ReactNode;
@@ -34,4 +35,3 @@ export function Badge({
     </span>
   );
 }
-

@@ -8,7 +8,6 @@ export function normalizeWhatsAppNumber(raw?: string | null): string | null {
   if (!raw) return null;
   const digits = raw.replace(/\D/g, "");
   if (digits.length < 10 || digits.length > 15) return null;
-  // Convert Nigerian local 080/081/070/090... format if entered as 11 digits starting with 0
   if (digits.length === 11 && digits.startsWith("0")) {
     return `234${digits.slice(1)}`;
   }
@@ -16,17 +15,19 @@ export function normalizeWhatsAppNumber(raw?: string | null): string | null {
 }
 
 export interface WhatsAppOrderPayload {
-  branchName: string;
   items: CartItem[];
   instructions?: string;
   greeting?: string;
+  customerName?: string;
+  fulfillmentType?: string;
 }
 
 export function buildWhatsAppOrderMessage({
-  branchName,
   items,
   instructions,
-  greeting = "Hello Rubels and Angels!",
+  greeting = "Hello JUSTFUN!",
+  customerName,
+  fulfillmentType,
 }: WhatsAppOrderPayload): string {
   const itemLines = items.map((item) => {
     const noteSuffix = item.notes?.trim() ? ` (${item.notes.trim()})` : "";
@@ -43,18 +44,16 @@ export function buildWhatsAppOrderMessage({
     maximumFractionDigits: 0,
   }).format(total);
 
-  const lines = [
-    greeting,
-    "",
-    "I would like to place an order.",
-    "",
-    `Branch: ${branchName}`,
-    "",
-    "Order:",
-    ...itemLines,
-    "",
-    `Total: ₦${formattedTotal}`,
-  ];
+  const lines = [greeting, "", "I would like to place a JUSTFUN order."];
+
+  if (customerName?.trim()) {
+    lines.push("", `Customer: ${customerName.trim()}`);
+  }
+  if (fulfillmentType?.trim()) {
+    lines.push(`Fulfillment: ${fulfillmentType.trim()}`);
+  }
+
+  lines.push("", "Order:", ...itemLines, "", `Total: ₦${formattedTotal}`);
 
   if (instructions?.trim()) {
     lines.push("", "Additional Instructions:", instructions.trim());
@@ -76,7 +75,7 @@ export function buildWhatsAppOrderUrl(
     return {
       url: null,
       error:
-        "WhatsApp ordering number is not configured yet. Please set the official WhatsApp business number in Admin Settings or contact the branch directly.",
+        "WhatsApp ordering number is not configured yet. Please set the official WhatsApp business number in Admin Settings or complete checkout online.",
       message,
     };
   }
@@ -88,4 +87,3 @@ export function buildWhatsAppOrderUrl(
     message,
   };
 }
-

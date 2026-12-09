@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
-import { getActiveBranches, getPublicSiteSettings } from "@/lib/supabase/queries";
+import { Dumbbell, Mail, MessageCircle, UtensilsCrossed } from "lucide-react";
+import { getPublicSiteSettings } from "@/lib/supabase/queries";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp/order";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Rubels and Angels across our five Lagos branches.",
+    "Get in touch with JUSTFUN (Dining & Hospitality) and JUSTFITT (Gym & Wellness).",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function ContactPage() {
-  const [branches, settings] = await Promise.all([
-    getActiveBranches(),
-    getPublicSiteSettings(),
-  ]);
+  const settings = await getPublicSiteSettings();
   const waNum = normalizeWhatsAppNumber(
     settings.whatsappSettings.business_number
   );
@@ -24,24 +21,27 @@ export default async function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#F49A36]">
-          Contact &amp; Support
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#E50914]">
+          Contact &amp; Enquiries
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#FFF8EF] sm:text-4xl">
-          We&apos;d Love to Hear From You
+        <h1 className="mt-1 text-3xl font-extrabold text-white sm:text-4xl">
+          Connect With JUSTFUN &amp; JUSTFITT
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#A89F94]">
-          Reach out to any of our five Lagos branches, send a WhatsApp order,
-          or share feedback about your visit.
+        <p className="mt-2 max-w-2xl text-sm text-[#A1A1A1]">
+          Reach out for restaurant orders, catering, JUSTFITT memberships, or
+          personal training enquiries.
         </p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
-          <h2 className="text-lg font-extrabold text-[#FFF8EF]">
-            Central Ordering &amp; Support
+        <div className="rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] p-6">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E50914]/15 text-[#E50914]">
+            <UtensilsCrossed className="h-5 w-5" />
+          </div>
+          <h2 className="mt-4 text-lg font-extrabold text-white">
+            JUSTFUN Ordering &amp; Support
           </h2>
-          <p className="mt-2 text-sm text-[#CFC6BA]">
+          <p className="mt-2 text-sm text-[#A1A1A1]">
             {settings.whatsappSettings.support_contact ||
               "Official customer support contact can be configured in Admin > Settings."}
           </p>
@@ -64,51 +64,42 @@ export default async function ContactPage() {
             )}
             <Link
               href="/payment#review-section"
-              className="inline-flex h-11 items-center rounded-2xl bg-[#F49A36] px-5 text-sm font-bold text-[#111111]"
+              className="inline-flex h-11 items-center rounded-2xl bg-[#E50914] px-5 text-sm font-bold text-white"
             >
               Leave a Review
             </Link>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-[#2E2A25] bg-[#1A1A1A] p-6">
-          <h2 className="text-lg font-extrabold text-[#FFF8EF]">
-            Branch Directory
+        <div className="rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] p-6">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E50914]/15 text-[#E50914]">
+            <Dumbbell className="h-5 w-5" />
+          </div>
+          <h2 className="mt-4 text-lg font-extrabold text-white">
+            JUSTFITT Gym &amp; Memberships
           </h2>
-          <div className="mt-4 space-y-3">
-            {branches.map((branch) => (
-              <div
-                key={branch.id}
-                className="rounded-2xl border border-[#33302B] bg-[#242424] p-3.5 text-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#FFF8EF]">
-                    {branch.name}
-                  </span>
-                  <Link
-                    href={`/branches/${branch.slug}`}
-                    className="text-xs font-bold text-[#F49A36]"
-                  >
-                    Details →
-                  </Link>
-                </div>
-                <p className="mt-1 flex items-start gap-1.5 text-xs text-[#A89F94]">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F49A36]" />
-                  {branch.address}
-                </p>
-                {branch.phone &&
-                  !branch.phone.toLowerCase().includes("pending") && (
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#FFF8EF]">
-                      <Phone className="h-3.5 w-3.5 text-emerald-400" />
-                      {branch.phone}
-                    </p>
-                  )}
-              </div>
-            ))}
+          <p className="mt-2 text-sm text-[#A1A1A1]">
+            Interested in joining JUSTFITT, booking a facility tour, or starting
+            personal training? Apply online in under a minute.
+          </p>
+
+          {settings.socialLinks.email && (
+            <p className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-white">
+              <Mail className="h-4 w-4 text-[#E50914]" />
+              {settings.socialLinks.email}
+            </p>
+          )}
+
+          <div className="mt-5">
+            <Link
+              href="/justfitt#memberships"
+              className="inline-flex h-11 items-center rounded-2xl bg-[#E50914] px-5 text-sm font-bold text-white hover:bg-[#F41B26]"
+            >
+              Apply for Membership
+            </Link>
           </div>
         </div>
       </div>
     </div>
   );
 }
-
